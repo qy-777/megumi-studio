@@ -7,7 +7,7 @@ name = "megumi-studio"
 version = "1.0.0"
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = ["megumi-engine[llm]==1.0.0", "fastapi>=0.115,<1", "uvicorn>=0.30", "pywebview>=5,<7"]
+dependencies = ["megumi-engine[llm]==1.1.0", "fastapi>=0.115,<1", "uvicorn>=0.30", "pywebview>=5,<7"]
 
 [project.optional-dependencies]
 test = ["pytest>=8", "pydantic==2.14.4"]

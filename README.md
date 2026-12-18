@@ -1,6 +1,6 @@
 # MEGUMI Studio
 
-桌面端内置八个世界，可在本机游玩、调参、复盘和加载 Mod。模拟与重放使用随仓锁定的 MEGUMI Engine 1.0.0 标准 wheel。无需引擎源码、GPU 或远程模型。
+桌面端内置八个世界，可在本机游玩、调参、复盘和加载 Mod。模拟与重放使用随仓锁定的 MEGUMI Engine 1.1.0 标准 wheel。无需引擎源码、GPU 或远程模型。
 
 [MEGUMI 项目家族](https://github.com/topics/megumi-simulation) · [引擎](https://github.com/qy-777/megumi) · [Mod 开发指南](docs/MOD_DEV_GUIDE.md) · [文档目录](docs/README.md)
 

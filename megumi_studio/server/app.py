@@ -20,6 +20,7 @@ from megumi_studio.services.linter import lint
 from megumi_studio.services.policies import BestResponsePolicy, EquilibriumReference
 from megumi_studio.services.simulate import parse, simulate
 
+from megumi import parse_interventions
 from megumi.runtime import adapter as engine_adapter
 from megumi.kernel import sandbox as engine_sandbox
 from megumi.kernel.guards import format_diagnostics
@@ -220,8 +221,8 @@ def engine_counterfactual(req: CounterfactualRequest):
         if not engine_adapter.has_custom_engine(manifest) and not req.interventions:
             raise HTTPException(422, 'world declares no engine semantics')
         hooks = engine_adapter.load_hooks(folder, sandbox=sandbox_mode)
-        ops = (engine_adapter._parse_interventions(req.interventions, hooks,
-                                                  sandbox=sandbox_mode).ops
+        ops = (parse_interventions(req.interventions, hooks,
+                                   sandbox=sandbox_mode).ops
                if req.interventions else ())
         return run_cf(s, manifest, folder, seed=req.seed,
                       from_step=req.from_step, interventions=ops, actor=req.actor,
@@ -653,7 +654,7 @@ def replay_export(req: ReplayExportRequest):
     ops = list(ctx['ops'])
     if req.interventions:
         hooks = engine_adapter.load_hooks(ctx['folder'], sandbox=sandbox_mode)
-        ops += list(engine_adapter._parse_interventions(
+        ops += list(parse_interventions(
             req.interventions, hooks, sandbox=sandbox_mode).ops)
     H = call_with_timeout(scripted_history, ctx['bindings'], seed=req.seed,
                           episode_id=req.episode_id, interventions=ops,
@@ -762,7 +763,7 @@ def replay_counterfactual(req: ReplayCounterfactualRequest):
         ctx = _replay_context(world_id=bundle.world_id, data_only=True, extension=bundle.extension)
         H = replay_bundle(bundle, ctx['bindings'], config_hash=ctx['config_hash'],
                           interventions=ctx['ops'], sandbox=True)
-        ctx['ops'].extend(engine_adapter._parse_interventions(bundle.interventions, None, sandbox=True).ops)
+        ctx['ops'].extend(parse_interventions(bundle.interventions, sandbox=True).ops)
         ctx['bindings'] = scripted_bindings(ctx['bindings'], bundle.action_map())
         if (bundle.extension or {}).get('version')==3:
             from megumi.schemas.continuation import Transfer

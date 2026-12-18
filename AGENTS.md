@@ -6,4 +6,4 @@ Keep user profiles and keys outside version control. Run tests with temporary ME
 
 Run python -I bootstrap.py once before installation. All vendor files except an explicit lock manifest are ignored. Never commit generated SDK files or import another checkout. Recheck with python -I bootstrap.py --offline. Use a dedicated worktree and environment per agent.
 
-The 1.0.0 wheel exposes intervention parsing only as megumi.runtime.adapter._parse_interventions. Recheck sandbox rejection, counterfactual requests and replay import when upgrading this pin. Use the public runtime.files.decode for YAML. Reserve separate MEGUMI_HOME profiles for simultaneous desktop sessions and keep MEGUMI_PORT=0.
+Use megumi.parse_interventions for all intervention descriptors. Never consume private SDK names. Recheck sandbox rejection, counterfactual requests and replay import when upgrading this pin. Use the public runtime.files.decode for YAML. Reserve separate MEGUMI_HOME profiles for simultaneous desktop sessions and keep MEGUMI_PORT=0.

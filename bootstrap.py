@@ -11,11 +11,13 @@ import argparse
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "vendor"
-RELEASE = "https://github.com/qy-777/megumi/releases/download/engine-v1.0.0/"
+RELEASES = "https://github.com/qy-777/megumi/releases/download/"
+INPUT_TAG = "engine-v1.0.0"
 INPUT_SHA256 = "e2c2b9f366763cc0d752e746cd133916f67271d772de7b67a2799356bd677755"
 
 WHEEL_PATH, PIN = (ROOT / "requirements-sdk.txt").read_text("utf8").strip().split(" --hash=sha256:")
 WHEEL = Path(WHEEL_PATH).name
+SDK_TAG = "engine-v" + WHEEL.split("-")[1]
 
 
 def publish(target, data):
@@ -27,7 +29,7 @@ def publish(target, data):
     Path(f.name).replace(target)
 
 
-def read(name, digest):
+def read(name, digest, tag):
     target = CACHE / name
     if target.is_file():
         payload = target.read_bytes()
@@ -36,7 +38,7 @@ def read(name, digest):
             raise FileNotFoundError(target)
         for attempt in range(3):
             try:
-                with urlopen(RELEASE + name, timeout=60) as response:
+                with urlopen(f"{RELEASES}{tag}/{name}", timeout=60) as response:
                     payload = response.read()
                 break
             except (URLError, TimeoutError):
@@ -53,7 +55,7 @@ def frontend():
     with ZipFile(CACHE / WHEEL) as z:
         menu = z.read("megumi/browser/action_menu.js")
     publish(ROOT / "megumi_studio/web/action_menu.js", menu)
-    with ZipFile(BytesIO(read("reference-inputs.zip", INPUT_SHA256))) as z:
+    with ZipFile(BytesIO(read("reference-inputs.zip", INPUT_SHA256, INPUT_TAG))) as z:
         publish(CACHE / "communication.yaml", z.read("communication.yaml"))
 
 
@@ -61,6 +63,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true")
     OFFLINE = parser.parse_args().offline
-    read(WHEEL, PIN)
+    read(WHEEL, PIN, SDK_TAG)
     frontend()
     print("Verified", WHEEL, PIN)

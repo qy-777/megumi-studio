@@ -1,1 +1,1 @@
-./vendor/megumi_engine-1.0.0-py3-none-any.whl --hash=sha256:d7e3739b08a1bf57d2cbacb4f2bc08b24652373dca60c7d0ca326abf0c56ab84
+./vendor/megumi_engine-1.1.0-py3-none-any.whl --hash=sha256:eb6876367c620d22c501a762ff8bc4bebacf39f78cdd7f5f6c4c0f74a9309fba

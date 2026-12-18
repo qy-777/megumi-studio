@@ -14,11 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_installed_sdk_matches_release():
-    wheel = next((ROOT / "vendor").glob("*.whl"))
+    wheel = ROOT / (ROOT / "requirements-sdk.txt").read_text().split()[0]
     digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
     assert (ROOT / "requirements-sdk.txt").read_text().strip() == f"./vendor/{wheel.name} --hash=sha256:{digest}"
     dist = metadata.distribution("megumi-engine")
-    assert dist.version == "1.0.0"
+    assert dist.version == "1.1.0"
+    assert callable(megumi.parse_interventions)
     assert Path(megumi.__file__).resolve() == dist.locate_file("megumi/__init__.py").resolve()
     with ZipFile(wheel) as archive:
         for name in archive.namelist():
@@ -76,3 +77,27 @@ def test_release_inputs_are_not_vendored():
         ["git", "ls-files", "--", *['vendor', 'megumi_studio/web/action_menu.js', 'tests/fixtures/dual_signal.yaml']], cwd=root, text=True
     )
     assert tracked.splitlines() == []
+
+
+def test_studio_only_imports_public_sdk_names():
+    for path in (ROOT / "megumi_studio").rglob("*.py"):
+        if "node_modules" in path.parts:
+            continue
+        tree = ast.parse(path.read_text("utf8"))
+        sdk_names = set()
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.ImportFrom, ast.Import)) or getattr(node, "level", 0):
+                continue
+            for alias in node.names:
+                name = f"{node.module}.{alias.name}" if isinstance(node, ast.ImportFrom) else alias.name
+                if name.split(".")[0] != "megumi":
+                    continue
+                assert all(not part.startswith("_") and part != "*" for part in name.split(".")), (path, name)
+                sdk_names.add(alias.asname or alias.name.split(".")[0])
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Attribute) and node.attr.startswith("_") and node.attr != "__file__":
+                base = node.value
+                while isinstance(base, ast.Attribute):
+                    base = base.value
+                if isinstance(base, ast.Name):
+                    assert base.id not in sdk_names, (path, node.lineno, node.attr)
