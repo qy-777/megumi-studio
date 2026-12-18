@@ -11,6 +11,7 @@
 ~~~powershell
 py -3.13 -m venv .venv
 $py = (Resolve-Path .venv/Scripts/python.exe).Path
+& $py -I bootstrap.py
 & $py -m pip install --no-deps --require-hashes -r requirements-sdk.txt
 npm --prefix megumi_studio/web ci
 npm --prefix megumi_studio/web run build

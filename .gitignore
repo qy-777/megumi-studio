@@ -9,3 +9,5 @@ build/
 *.log
 node_modules/
 .env*
+/vendor/*
+/megumi_studio/web/action_menu.js

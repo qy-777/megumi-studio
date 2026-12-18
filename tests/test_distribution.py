@@ -37,7 +37,7 @@ def test_no_sibling_imports():
                 names.append(node.module)
             if isinstance(node, ast.Import):
                 names.extend(alias.name for alias in node.names)
-            assert not {"apps","tracks","megumi_benchmark","megumi_lab","studio"} & {
+            assert not {"apps","tracks","megumi_benchmark","megumi_lab","studio","lab","agent4cuda"} & {
                 name.split(".")[0] for name in names
             }, path
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
@@ -67,3 +67,12 @@ def test_mod_authoring_quickstart(tmp_path, monkeypatch):
     example = text.split(fence + "yaml\n")[1].split(fence)[0]
     Path("signal_lab.yaml").write_text(example, "utf8")
     exec(text.split(fence + "python\n")[1].split(fence)[0], {})
+
+
+def test_release_inputs_are_not_vendored():
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "--", *['vendor', 'megumi_studio/web/action_menu.js', 'tests/fixtures/dual_signal.yaml']], cwd=root, text=True
+    )
+    assert tracked.splitlines() == []

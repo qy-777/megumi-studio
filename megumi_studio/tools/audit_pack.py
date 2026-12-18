@@ -8,7 +8,7 @@ from pathlib import Path
 import megumi
 ROOT=Path.cwd()
 SDK=Path(megumi.__file__).parent
-FROZEN=['vendor', 'requirements-sdk.txt', 'megumi_studio/web/action_menu.js']
+FROZEN=['vendor', 'requirements-sdk.txt', 'bootstrap.py']
 TESTS={
  'deadline':'test_kernel_deadline',
  'declarative fallback':'test_world_without_labels',

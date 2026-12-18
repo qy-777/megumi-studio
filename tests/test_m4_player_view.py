@@ -117,7 +117,7 @@ def test_protocol_conflict_rejected(tmp_path):
 def test_dual_signal_same_sender_and_actual_cost(client):
     from pathlib import Path
     from megumi_studio.server import worlds
-    fixture=Path(__file__).parent/'fixtures'/'dual_signal.yaml'
+    fixture=Path(__file__).resolve().parents[1]/'vendor'/'communication.yaml'
     worlds.import_package('dual_signal.yaml',fixture.read_bytes())
     sid=begin(client,template='dual_signal',seats={0:'human',1:'human',2:'script',3:'script'})
     wait=advance(client,sid)
