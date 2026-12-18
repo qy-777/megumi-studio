@@ -1,0 +1,12 @@
+.st .coach{margin:14px 0;border:1px solid #e2d9c9;border-radius:12px;background:#fcfaf6;color:#37303f;padding:12px 15px;font-size:14px}
+.st .coach summary{color:#674831;font-size:14px}
+.st .coachTabs{display:flex;flex-wrap:wrap;gap:6px 15px;margin:12px 0}
+.st .coachTabs label{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:14px}
+.st .coachTabs input{width:auto;accent-color:#8e472c;margin:0}
+.st .coachTabs input[type=range]{width:80px}
+.st .coach small,.st .reviewAudit small{display:block;color:#675f69;line-height:1.65;font-size:13px}
+.st .coachRow{padding:10px 0;border-top:1px solid #e2d9c9;overflow-wrap:anywhere}
+.st .coachRow b{display:inline-block;margin-left:10px;color:#176658}
+.st .reviewAudit h3{font-size:16px;margin:20px 0 6px}
+.st .reviewAudit .pivots{margin-top:12px;border:1px solid #a49582;background:#faf7f2}
+.st .reviewAudit p{margin:6px 0;overflow-wrap:anywhere}

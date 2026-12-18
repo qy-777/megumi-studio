@@ -1,0 +1,320 @@
+rounds: 3
+signal_count: 6
+actors:
+  tang:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - decline
+    - accept
+    - think
+    - idle
+    persona: 原画 · 你不想问伦也有没有看过那张画。你想听他自己说。 行动含义：decline=拒绝追加合作，accept=接受正式报价，签下合同，think=再考虑一分钟，idle=这一分钟不出声。观测编号从0起分别是澄清、拒绝、暂缓、试探、合作、承诺。⊥只知道有人发言，看不到内容。大家同时行动。
+    policy:
+      ∅:
+        decline: 0.53
+        accept: 0.24
+        think: 0.23
+      ⊥:
+        decline: 0.2
+        accept: 0.53
+        think: 0.27
+      '1':
+        decline: 0.2
+        accept: 0.53
+        think: 0.27
+      '3':
+        decline: 0.2
+        accept: 0.53
+        think: 0.27
+      '4':
+        decline: 0.53
+        accept: 0.24
+        think: 0.23
+      '5':
+        decline: 0.2
+        accept: 0.53
+        think: 0.27
+      '2':
+        decline: 0.53
+        accept: 0.24
+        think: 0.23
+      '0':
+        decline: 0.53
+        accept: 0.24
+        think: 0.23
+    presence: 1
+    expression: 0.68
+    reactions:
+    - sender: zhou
+      signals:
+      - '4'
+      choose:
+        think: 0.8
+        accept: 0.2
+    - sender: zhou
+      signals:
+      - '1'
+      choose:
+        accept: 0.8
+        think: 0.2
+  yan:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - bid
+    - urge
+    - invite
+    - idle
+    persona: 外部制作 · 你能给她署名、薪水，和一个不用熬夜的明天。 行动含义：bid=递交一份正式报价，urge=追问下一步安排，invite=邀请她试画一页，idle=这一分钟不出声。观测编号从0起分别是澄清、拒绝、暂缓、试探、合作、承诺。⊥只知道有人发言，看不到内容。大家同时行动。
+    policy:
+      ∅:
+        bid: 0.53
+        urge: 0.24
+        invite: 0.23
+      ⊥:
+        bid: 0.2
+        urge: 0.53
+        invite: 0.27
+      '1':
+        bid: 0.2
+        urge: 0.53
+        invite: 0.27
+      '3':
+        bid: 0.2
+        urge: 0.53
+        invite: 0.27
+      '4':
+        bid: 0.53
+        urge: 0.24
+        invite: 0.23
+      '5':
+        bid: 0.2
+        urge: 0.53
+        invite: 0.27
+      '2':
+        bid: 0.53
+        urge: 0.24
+        invite: 0.23
+      '0':
+        bid: 0.53
+        urge: 0.24
+        invite: 0.23
+    presence: 1
+    expression: 0.95
+  zhou:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - retain
+    - letGo
+    - talk
+    - idle
+    persona: 制作人 · 想把画和画画的人一起留住。 行动含义：retain=翻到合照，请她留下来画完，letGo=把画册还给她，松开扶门的手，talk=把合同放到一旁，问她自己想去哪儿，idle=这一分钟不出声。观测编号从0起分别是澄清、拒绝、暂缓、试探、合作、承诺。⊥只知道有人发言，看不到内容。大家同时行动。
+    policy:
+      ∅:
+        retain: 0.53
+        letGo: 0.24
+        talk: 0.23
+      ⊥:
+        retain: 0.2
+        letGo: 0.53
+        talk: 0.27
+      '1':
+        retain: 0.2
+        letGo: 0.53
+        talk: 0.27
+      '3':
+        retain: 0.2
+        letGo: 0.53
+        talk: 0.27
+      '4':
+        retain: 0.53
+        letGo: 0.24
+        talk: 0.23
+      '5':
+        retain: 0.2
+        letGo: 0.53
+        talk: 0.27
+      '2':
+        retain: 0.53
+        letGo: 0.24
+        talk: 0.23
+      '0':
+        retain: 0.53
+        letGo: 0.24
+        talk: 0.23
+    presence: 1
+    expression: 0.95
+actions:
+- id: decline
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: accept
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 5
+- id: think
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 2
+- id: bid
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 4
+- id: urge
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: invite
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 3
+- id: retain
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 4
+- id: letGo
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: talk
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 3
+- id: idle
+  cost:
+    slot: 0
+  signal: null
+edges:
+- source: tang
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: tang
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: yan
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: yan
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: zhou
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: zhou
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+noise:
+- 0.95
+- 0.95
+- 0.92
+runtime:
+  renewable:
+  - slot
+  initial_state:
+    deal: 0
+    price: 0
+    stay: 0
+    progress: 0
+  exports:
+  - deal
+  imports:
+    progress: {}
+    deal:
+      min: 0
+      max: 1
+    price:
+      min: 0
+      max: 1
+  payoffs:
+    tang: price
+    zhou: stay
+    yan: deal
+  effects:
+  - actions:
+    - bid
+    add:
+      price: 1
+  - actions:
+    - retain
+    add:
+      stay: 1
+  - actions:
+    - retain
+    add:
+      stay: 1
+    at_least:
+      progress: 9
+  - actions:
+    - accept
+    set_state:
+      deal: 1
+    at_least:
+      price: 1
+  visible_fields:
+    tang:
+    - deal
+    - price
+    yan:
+    - deal
+    - price
+    zhou:
+    - stay
+  availability:
+    accept:
+      at_least:
+        price: 1
+      below:
+        deal: 1
+    bid:
+      below:
+        deal: 1
+        price: 1
+      remaining: 2
+  groups:
+    paper:
+    - tang
+    - yan
+  channels:
+    accept:
+    - paper
+  contact_traces:
+    accept:
+    - zhou
+  observed_routes:
+    paper: paper

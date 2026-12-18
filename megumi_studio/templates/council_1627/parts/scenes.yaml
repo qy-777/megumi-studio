@@ -1,0 +1,227 @@
+stage:
+  position:
+    chongzhen: loc_chongzhen
+    silijian: loc_silijian
+    cabinet: loc_cabinet
+    hubu: loc_hubu
+    guanning: loc_guanning
+    donglin: loc_donglin
+    county: loc_county
+    gentry: loc_gentry
+    heaven: loc_heaven
+  places:
+    '0':
+      name: 乾清宫
+      background: palace.jpg
+    '1':
+      name: 内阁值房
+      background: cabinet.jpg
+    '2':
+      name: 户部库房
+      background: vault.jpg
+    '3':
+      name: 京城茶楼
+      background: teahouse.jpg
+    '4':
+      name: 地方县衙
+      background: county.jpg
+    '5':
+      name: 关宁行营
+      background: camp.jpg
+    '6':
+      name: 乡仓
+      background: granary.jpg
+    '7':
+      name: 天象台
+      background: sky.jpg
+  locations:
+    '1': 天启七年·秋
+    '2': 天启七年·冬
+    '3': 崇祯元年·春
+    '4': 崇祯元年·夏
+    '5': 崇祯元年·秋
+    '6': 崇祯元年·冬
+    '7': 崇祯二年·春
+    '8': 崇祯二年·夏
+    '9': 崇祯二年·秋
+    '10': 崇祯二年·冬
+    '11': 崇祯三年·春
+    '12': 崇祯三年·夏
+  tasks:
+    '1':
+    - 旧印未收
+    - 先追旧账，还是让掌印人把第一封饷单送出去？
+    '2':
+    - 驿路封冻
+    - 签发、转发和实付各隔一手。你能核实其中哪一段？
+    '3':
+    - 春耕前的册页
+    - 摊粮的地亩和纳粮的人，是同一户吗？
+    '4':
+    - 军书两封
+    - 见到递帖簿上的名字，能证明写过什么吗？
+    '5':
+    - 秋粮过秤
+    - 把入库的数和发出的数分别记下来。
+    '6':
+    - 御前留灯
+    - 本季结算后可暂停。被召者可以核对副本，也可以不入局。
+    '7':
+    - 朱批与底稿
+    - 若有召对记录，今季才开始执行。原来的限期仍然有效。
+    '8':
+    - 核册
+    - 看看两季前的承诺，有没有人付账。
+    '9':
+    - 秋防
+    - 补饷要经过几道手？这季还来得及吗？
+    '10':
+    - 封关
+    - 这是最后一次能让两季后的追查在本局内兑现的机会。
+    '11':
+    - 卷宗归档
+    - 追查生效时看已有的凭证。同季补交可能晚一步。
+    '12':
+    - 末季点名
+    - 只算本季结束前的变化。未到期的追查留在复盘里。
+  objectives:
+    chongzhen: 签发勘合不等于银车到营。你能看到的是递到御前的那一份。
+    silijian: 内廷 · 魏忠贤留下的旧吏记得每张驿单。他们也知道，哪份急报最适合压到明天。
+    cabinet: 票拟 · 户部要你签字，言官要你署名。朱批落下来时，谁愿意在原稿上留名？
+    hubu: 钱粮 · 你知道银库的底数。发往山海关的银子，可能正是县里等着买粮的那一笔。
+    guanning: 关宁 · 关外的烽火和营里的欠条都是真的。能否拿一封试探口风的信换来喘息？
+    donglin: 言路 · 你能看见谁递了密札。拿不到正文时，具名参劾还是等证人回来？
+    county: 旧粮册已经送上去了，城门口还有人在排队。是重报，还是先借粮？
+    gentry: 乡仓 · 田册在案，谷在你手。把本乡的缺额推给佃户，也许能保住今年的家底。
+    heaven: 六枚灾筹，旱、疫、聚众、扰边由你择时。还可以点一个人，让他下季说不清楚。你不能替他挑说错的字。
+  routes:
+    royal:
+      title: 御前朱批
+      kind: report
+      missing: 御前朱批上只有落款。封内写的什么，你没有看到。
+    court:
+      title: 通政邸报
+      kind: report
+      missing: 通政邸报上只有落款。封内写的什么，你没有看到。
+    packet:
+      title: 内廷封匣
+      kind: private
+      missing: 内廷封匣上只有落款。封内写的什么，你没有看到。
+    dispatch:
+      title: 驿站递报
+      kind: report
+      missing: 驿站递报上只有落款。封内写的什么，你没有看到。
+    secret:
+      title: 私下递帖
+      kind: private
+      missing: 私下递帖上只有落款。封内写的什么，你没有看到。
+      witness: 递帖簿记着{sender}和{partner}之间有过往来。无正文，亦无回执。
+    gate:
+      title: 值守簿
+      kind: report
+      missing: 值守簿多了一个名字。只知道有人经过，去向和来意都未记。
+    local:
+      title: 地方簿册
+      kind: report
+      missing: 地方簿册上只有落款。封内写的什么，你没有看到。
+    omen:
+      title: 急脚塘报
+      kind: report
+      missing: 急脚塘报上只有落款。封内写的什么，你没有看到。
+    work:
+      title: 案头留底
+      kind: report
+      missing: 案头留底上只有落款。封内写的什么，你没有看到。
+  indicators:
+    awe:
+      '*': 皇权威信 {value}
+    unrest:
+      '*': 民怨 {value}
+    bandits:
+      '*': 流寇规模 {value}
+    defense:
+      '*': 边防 {value}
+    silver:
+      '*': 库银净额 {value}
+    doubt:
+      '*': 朝堂猜忌 {value}
+    party:
+      '*': 党争烈度 {value}
+    arrears:
+      '*': 边饷缺口 {value}
+    siege:
+      '*': 边患 {value}
+    credit:
+      '*': 内廷公信 {value}
+    order:
+      '*': 内阁威望 {value}
+    standing:
+      '*': 言路声誉 {value}
+    peace:
+      '*': 县治 {value}
+    grain:
+      '*': 私仓余粮 {value}
+    pressure:
+      '*': 灾势 {value}
+    wire:
+      '1': 旧网潜伏
+    jam:
+      '1': 驿递失序
+    truce:
+      '1': 曾试和
+    charges:
+      '*': 参劾压力 {value}
+    hunger:
+      '*': 灾荒 {value}
+    levy:
+      '1': 催饷令
+    amnesty:
+      '1': 蠲免令
+    audit:
+      '1': 已有核查记录，无需重复面核
+    debt:
+      '*': 积压折数 {value}
+    mandate:
+      '1': 清洗令
+    stay:
+      '1': 留用令
+    settled:
+      '1': 已处置旧网
+    loss:
+      '*': 基层亏空 {value}
+    reinstate:
+      '1': 召对批注 · 具保，今季核档
+    referral:
+      '1': 召对批注 · 封卷移审，次季复查
+    review:
+      '1': 提审诏
+    warrant:
+      '1': 勘合在匣
+    authorized:
+      '1': 勘合到部
+    mutiny:
+      '1': 边镇哗变
+    arrested:
+      '1': 主帅遭清算
+    slip_chongzhen:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+    slip_silijian:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+    slip_cabinet:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+    slip_hubu:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+    slip_guanning:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+    slip_donglin:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+    slip_county:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+    slip_gentry:
+      '1': 本季心神不宁，言辞可能含混。办事本身不受影响。
+  meeting: 6
+  invitation: 入乾清宫召对
+  stay: 照常进入下季
+  welcome_back: 召对散了。主局从原来的时点接续。
+  exit_line: 十二季已过。内外各存的副本，今日始能合卷。
+  exit_label: 合卷复盘

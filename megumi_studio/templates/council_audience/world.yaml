@@ -1,0 +1,261 @@
+rounds: 2
+actors:
+  chongzhen:
+    budget:
+      time: 1
+    actions:
+    - inspect
+    - match
+    - send_trial
+    - idle
+    reactions:
+    - when:
+        opened: 0
+      choose:
+        inspect: 1
+    - choose:
+        match: 0.65
+        send_trial: 0.35
+  silijian:
+    budget:
+      time: 1
+    actions:
+    - original
+    - extract
+    - idle
+    reactions:
+    - choose:
+        original: 0.65
+        extract: 0.35
+  guanning:
+    budget:
+      time: 1
+    actions:
+    - receipt
+    - silence
+    - idle
+    reactions:
+    - choose:
+        receipt: 0.65
+        silence: 0.35
+actions:
+- id: match
+  cost:
+    time: 1
+  signal: 0
+- id: send_trial
+  cost:
+    time: 1
+  signal: 1
+- id: original
+  cost:
+    time: 1
+  signal: 0
+- id: extract
+  cost:
+    time: 1
+  signal: 1
+- id: receipt
+  cost:
+    time: 1
+  signal: 0
+- id: silence
+  cost:
+    time: 1
+  signal: 1
+- id: idle
+  cost:
+    time: 0
+  idle: true
+- id: inspect
+  cost:
+    time: 1
+  signal: 0
+edges:
+- source: chongzhen
+  target: silijian
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: chongzhen
+  target: guanning
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: silijian
+  target: chongzhen
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: silijian
+  target: guanning
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: guanning
+  target: chongzhen
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: guanning
+  target: silijian
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+runtime:
+  initial_state:
+    dossier: 0
+    proof: 0
+    objection: 0
+    reinstate: 0
+    referral: 0
+    room: 0
+    opened: 0
+    seal: 0
+    roll: 0
+  imports:
+    dossier:
+      min: 0
+      max: 1
+  exports:
+  - reinstate
+  - referral
+  groups:
+    room:
+    - chongzhen
+    - silijian
+    - guanning
+  channels:
+    match:
+    - room
+    send_trial:
+    - room
+    original:
+    - room
+    extract:
+    - room
+    receipt:
+    - room
+    silence:
+    - room
+    inspect:
+    - room
+  observed_routes:
+    room: hearing
+  renewable:
+  - time
+  visible_fields:
+    chongzhen:
+    - proof
+    - objection
+    - dossier
+    - room
+    - opened
+    - seal
+    - roll
+    silijian:
+    - proof
+    - objection
+    - dossier
+    - room
+    - opened
+    - seal
+    - roll
+    guanning:
+    - proof
+    - objection
+    - room
+    - opened
+    - seal
+    - roll
+  payoffs:
+    chongzhen: proof
+    silijian: objection
+    guanning: proof
+  effects:
+  - actions:
+    - original
+    add:
+      proof: 1
+    set_state:
+      seal: 1
+  - actions:
+    - receipt
+    add:
+      proof: 1
+    set_state:
+      roll: 1
+  - actions:
+    - extract
+    add:
+      objection: 1
+  - actions:
+    - silence
+    add:
+      objection: 1
+  - actions:
+    - match
+    at_least:
+      proof: 2
+    set_state:
+      reinstate: 1
+      referral: 0
+  - actions:
+    - send_trial
+    set_state:
+      referral: 1
+      reinstate: 0
+  - set_state:
+      opened: 1
+  social:
+    positions:
+      chongzhen: room
+      silijian: room
+      guanning: room
+    meetings:
+      match:
+        require:
+        - silijian
+        - guanning
+      send_trial:
+        require:
+        - silijian
+        - guanning
+      inspect:
+        require:
+        - silijian
+        - guanning
+  availability:
+    original:
+      below:
+        seal: 1
+    receipt:
+      below:
+        roll: 1
+    match:
+      at_least:
+        proof: 2
+    send_trial:
+      at_least:
+        opened: 1
+    inspect:
+      below:
+        opened: 1

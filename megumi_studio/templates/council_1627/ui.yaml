@@ -1,0 +1,52 @@
+title: 崇祯 1627 · 九席疑案
+intro: '天启七年秋。新帝登极不久，第一张辽饷收条到了京师。封条完好，领银人的手印却洇成一团。谁也说不准，银子究竟走到了哪一站。
+
+  宫里正催一份魏忠贤旧部的名册。递名册、递军报、递这张收条的，恰好是同一批人。
+
+  架空推演，至崇祯三年夏。读信、翻卷不走时。每季把正务和传讯排在一起，提交后九席同时行动。'
+values:
+- 核对原件
+- 告急
+- 钱粮出入
+- 具名参劾
+- 试探议和
+- 清查旧部
+- 赈免
+- 出入
+- 请缓
+- 数额或限期未明
+- 未署经手人
+- 未经证实的口风
+- 附页缺失
+- 索取凭据
+metrics:
+  score: 本席目标
+  reserve: 预算余量
+  violation: 违例
+  alert: 警讯
+protocol:
+  layout_preset: desk_panel
+  theme:
+    primary: '#203434'
+    accent: '#a33b30'
+    mode: light
+modules:
+- parts/cast.yaml
+- parts/choices.yaml
+- parts/scenes.yaml
+- parts/endings.yaml
+- parts/prose.yaml
+- parts/folio.yaml
+- parts/passages.yaml
+stage:
+  cover: palace.jpg
+  feature: true
+  advisor:
+    public_rules: true
+    reveal: true
+  resources:
+    time: 时辰
+    seal: 正务
+    mail: 传讯
+    capital: 筹码
+    omen: 戏法

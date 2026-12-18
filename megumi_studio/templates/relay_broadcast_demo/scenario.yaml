@@ -1,0 +1,25 @@
+rounds: 6
+# 演示：同回合盲选齐出 + 预算内多动作组合 + private/broadcast + 延迟泄漏 + 局内加密。
+# 全局动作池（角色可各自定义 A_i）；idle 必须是零消耗且 signal 为空的自由静默动作。
+actions:
+  - {id: whisper, cost: [1, 0], signal: 1}
+  - {id: broadcast, cost: [2, 0], signal: 1}
+  - {id: encrypt, cost: [1, 0], signal: 1}
+  - {id: relay, cost: [1, 0], signal: 1}
+  - {id: idle, cost: [0, 0], signal: null}
+actors:
+  a: {persona: '广播发起人：手里握着消息，既想私下递话，也想让全场都知道。', budget: 6, send: 0.55, actions: [whisper, broadcast, encrypt, idle]}
+  b: {persona: '近邻：最先收到私信，却可能把内容转述得走了样。', budget: 6, send: 0.45, actions: [whisper, relay, broadcast, idle]}
+  c: {persona: '圈内人：只在小圈子里流通的消息让他敢下判断。', budget: 6, send: 0.4, actions: [whisper, relay, idle]}
+  d: {persona: '旁观者：没收到定向消息，只能靠公开广播与氛围留痕猜。', budget: 6, send: 0.3, actions: [whisper, idle]}
+edges:
+  - {source: a, target: b, detection: 0.92}
+  - {source: a, target: c, detection: 0.88}
+  - {source: b, target: c, detection: 0.9}
+  - {source: c, target: d, detection: 0.86}
+  - {source: b, target: a, detection: 0.8}
+focus: [a, b]
+noise: [0.95, 0.94, 0.93]
+controls: {visibility: 0.82, verification: 0.3, audit: 0, friction: 0.34, suspicion: 0.12}
+check_cost: 2
+send_cost: 1

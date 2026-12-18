@@ -1,0 +1,19 @@
+rounds: 10
+actors:
+  staff: {budget: 9, send: 0.86, distortion: 0.4}
+  manager: {budget: 7, send: 0.69, distortion: 0.19}
+  board: {budget: 5, send: 0.23}
+  inspector: {budget: 6, send: 0.46}
+edges:
+  - {source: staff, target: manager, detection: 0.96}
+  - {source: staff, target: board, detection: 0.58}
+  - {source: staff, target: inspector, detection: 0.91, disclosure: 0.35}
+  - {source: manager, target: board, detection: 0.94}
+  - {source: board, target: manager, detection: 0.85}
+  - {source: inspector, target: board, detection: 0.93}
+focus: [staff, manager]
+noise: [0.93, 0.97, 0.94]
+controls: {visibility: 0.8, verification: 0.15, audit: 0.1, reach: 1}
+check_cost: 2
+send_cost: 1
+false_cost: 2

@@ -1,0 +1,401 @@
+runtime:
+  initial_state:
+    awe: 8
+    unrest: 2
+    bandits: 0
+    defense: 7
+    silver: 7
+    doubt: 0
+    party: 0
+    arrears: 2
+    siege: 0
+    credit: 5
+    order: 5
+    standing: 2
+    peace: 6
+    grain: 5
+    pressure: 0
+    arrested: 0
+    mutiny: 0
+    plunder: 0
+    wire: 1
+    jam: 0
+    truce: 0
+    charges: 0
+    miscarriage: 0
+    hunger: 0
+    levy: 0
+    amnesty: 0
+    audit: 0
+    dispatch: 0
+    casefile: 0
+    debt: 0
+    mandate: 0
+    stay: 0
+    settled: 0
+    loss: 0
+    reinstate: 0
+    referral: 0
+    review: 0
+    breach: 0
+    clock: 0
+    loc_chongzhen: 0
+    loc_silijian: 0
+    loc_cabinet: 1
+    loc_hubu: 2
+    loc_guanning: 5
+    loc_donglin: 1
+    loc_county: 4
+    loc_gentry: 6
+    loc_heaven: 7
+    urgent: 0
+    warrant: 0
+    authorized: 0
+    handover: 0
+    expose: 0
+    trial: 0
+    shortfall: 0
+    inquest: 0
+    flight: 0
+    hearing_due: 0
+    slip_chongzhen: 0
+    slip_silijian: 0
+    slip_cabinet: 0
+    slip_hubu: 0
+    slip_guanning: 0
+    slip_donglin: 0
+    slip_county: 0
+    slip_gentry: 0
+    inquiry: 0
+  visible_fields:
+    chongzhen:
+    - clock
+    - loc_chongzhen
+    - awe
+    - levy
+    - amnesty
+    - mandate
+    - stay
+    - audit
+    - review
+    - slip_chongzhen
+    - inquiry
+    - reinstate
+    - referral
+    silijian:
+    - clock
+    - loc_silijian
+    - debt
+    - credit
+    - jam
+    - wire
+    - mandate
+    - stay
+    - settled
+    - dispatch
+    - warrant
+    - slip_silijian
+    cabinet:
+    - clock
+    - loc_cabinet
+    - party
+    - order
+    - levy
+    - amnesty
+    - audit
+    - slip_cabinet
+    hubu:
+    - clock
+    - loc_hubu
+    - silver
+    - arrears
+    - levy
+    - amnesty
+    - authorized
+    - slip_hubu
+    guanning:
+    - clock
+    - loc_guanning
+    - defense
+    - arrears
+    - siege
+    - arrested
+    - mutiny
+    - truce
+    - slip_guanning
+    donglin:
+    - clock
+    - loc_donglin
+    - standing
+    - party
+    - charges
+    - slip_donglin
+    county:
+    - clock
+    - loc_county
+    - peace
+    - unrest
+    - hunger
+    - loss
+    - bandits
+    - levy
+    - amnesty
+    - slip_county
+    gentry:
+    - clock
+    - loc_gentry
+    - grain
+    - hunger
+    - slip_gentry
+    heaven:
+    - clock
+    - loc_heaven
+    - pressure
+  payoffs:
+    chongzhen: awe
+    silijian: credit
+    cabinet: order
+    hubu: silver
+    guanning: defense
+    donglin: standing
+    county: peace
+    gentry: grain
+    heaven: pressure
+  renewable:
+  - time
+  - seal
+  - mail
+  - omen
+  observation:
+  - resources
+  allow_saves: true
+  allow_takeover: true
+  save_slots: 3
+  belief_probe:
+    peace_offer:
+      state: truce
+      metric: brier
+  exports:
+  - review
+  imports:
+    reinstate:
+      min: 0
+      max: 1
+    referral:
+      min: 0
+      max: 1
+  links:
+  - id: audience
+    target: council_audience
+    at_step: 6
+    enter:
+      dossier:
+        from: review
+    return:
+      referral:
+        from: referral
+      reinstate:
+        from: reinstate
+  mutex:
+  - - purge
+    - retain
+  - - accuse
+    - leak
+  - - skim
+    - truth
+  channel_modifiers:
+  - target: chongzhen
+    layer: out
+    when:
+      slip_chongzhen: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  - target: silijian
+    layer: out
+    when:
+      slip_silijian: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  - target: cabinet
+    layer: out
+    when:
+      slip_cabinet: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  - target: hubu
+    layer: out
+    when:
+      slip_hubu: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  - target: guanning
+    layer: out
+    when:
+      slip_guanning: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  - target: donglin
+    layer: out
+    when:
+      slip_donglin: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  - target: county
+    layer: out
+    when:
+      slip_county: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  - target: gentry
+    layer: out
+    when:
+      slip_gentry: 1
+    fidelity_scale: 0.22
+    weights:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0
+  social:
+    positions:
+      chongzhen: loc_chongzhen
+      silijian: loc_silijian
+      cabinet: loc_cabinet
+      hubu: loc_hubu
+      guanning: loc_guanning
+      donglin: loc_donglin
+      county: loc_county
+      gentry: loc_gentry
+    meetings:
+      tip:
+        require:
+        - donglin
+        private: true
+      audit_order:
+        require:
+        - cabinet
+      endorse:
+        require:
+        - chongzhen
+        private: true
+      demand:
+        require:
+        - silijian
+        private: true
+    requests:
+      demand:
+        sender: silijian
+        within: 1
+        answers:
+        - 1
+        partial:
+        - 8
+        - 12

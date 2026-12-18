@@ -1,0 +1,558 @@
+actions:
+- id: relief
+  cost:
+    time: 2
+    seal: 1
+  signal: 6
+- id: fund
+  cost:
+    time: 1
+    mail: 1
+    capital: 1
+  signal: 2
+- id: levy_order
+  cost:
+    time: 3
+    seal: 1
+  signal: 1
+- id: purge
+  cost:
+    time: 4
+    seal: 1
+  signal: 5
+- id: retain
+  cost:
+    time: 2
+    seal: 1
+  signal: 8
+- id: audit_order
+  cost:
+    time: 3
+    seal: 1
+    capital: 1
+  signal: 0
+- id: summon
+  cost:
+    time: 4
+    seal: 1
+  signal: 3
+- id: to_grand
+  cost:
+    time: 5
+    seal: 1
+    mail: 1
+  signal: 7
+- id: to_palace
+  cost:
+    time: 5
+    seal: 1
+    mail: 1
+  signal: 7
+- id: present
+  cost:
+    time: 3
+    seal: 1
+  signal: 1
+- id: hold
+  cost:
+    time: 2
+    seal: 1
+  signal: 8
+- id: polish
+  cost:
+    time: 3
+    seal: 1
+  signal: 4
+- id: pass_order
+  cost:
+    time: 2
+    mail: 1
+  signal: 2
+- id: tip
+  cost:
+    time: 2
+    mail: 1
+  signal: 3
+- id: sweep
+  cost:
+    time: 4
+    seal: 1
+  signal: 5
+- id: staff
+  cost:
+    time: 2
+    seal: 1
+  signal: 0
+- id: incognito
+  cost:
+    time: 5
+    seal: 1
+    mail: 1
+  signal: 7
+- id: back_duty
+  cost:
+    time: 5
+    seal: 1
+    mail: 1
+  signal: 7
+- id: draft
+  cost:
+    time: 3
+    seal: 1
+  signal: 2
+- id: mediate
+  cost:
+    time: 3
+    seal: 1
+    capital: 1
+  signal: 0
+- id: join
+  cost:
+    time: 2
+    mail: 1
+  signal: 3
+- id: remit
+  cost:
+    time: 4
+    seal: 1
+  signal: 2
+- id: tax
+  cost:
+    time: 3
+    seal: 1
+  signal: 1
+- id: plead
+  cost:
+    time: 1
+    mail: 1
+  signal: 8
+- id: request
+  cost:
+    time: 1
+    mail: 1
+  signal: 2
+- id: fight
+  cost:
+    time: 4
+    seal: 1
+    capital: 1
+  signal: 1
+- id: parley
+  cost:
+    time: 2
+    mail: 1
+  signal: 4
+- id: bond
+  cost:
+    time: 2
+    mail: 1
+    capital: 1
+  signal: 0
+- id: accuse
+  cost:
+    time: 3
+    seal: 1
+  signal: 3
+- id: impeach
+  cost:
+    time: 2
+    mail: 1
+  signal: 5
+- id: verify
+  cost:
+    time: 4
+    seal: 1
+    capital: 1
+  signal: 0
+- id: leak
+  cost:
+    time: 2
+    mail: 1
+  signal: 1
+- id: to_tea
+  cost:
+    time: 5
+    seal: 1
+    mail: 1
+  signal: 7
+- id: to_office
+  cost:
+    time: 5
+    seal: 1
+    mail: 1
+  signal: 7
+- id: skim
+  cost:
+    time: 2
+    seal: 1
+  signal: 2
+- id: false_report
+  cost:
+    time: 1
+    mail: 1
+  signal: 8
+- id: trophy
+  cost:
+    time: 4
+    seal: 1
+  signal: 3
+- id: feed
+  cost:
+    time: 4
+    seal: 1
+    capital: 1
+  signal: 6
+- id: truth
+  cost:
+    time: 2
+    mail: 1
+  signal: 1
+- id: store
+  cost:
+    time: 3
+    seal: 1
+  signal: 8
+- id: gift
+  cost:
+    time: 4
+    seal: 1
+  signal: 6
+- id: shift
+  cost:
+    time: 2
+    mail: 1
+  signal: 2
+- id: collude
+  cost:
+    time: 2
+    mail: 1
+  signal: 3
+- id: drought
+  cost:
+    time: 4
+    seal: 1
+    capital: 2
+  signal: 1
+- id: plague
+  cost:
+    time: 2
+    mail: 1
+    capital: 1
+  signal: 8
+- id: uprise
+  cost:
+    time: 3
+    seal: 1
+    capital: 2
+  signal: 3
+- id: raid
+  cost:
+    time: 3
+    mail: 1
+    capital: 1
+  signal: 2
+- id: idle
+  cost:
+    time: 0
+  idle: true
+- id: hex_chongzhen
+  cost:
+    omen: 1
+- id: hex_silijian
+  cost:
+    omen: 1
+- id: hex_cabinet
+  cost:
+    omen: 1
+- id: hex_hubu
+  cost:
+    omen: 1
+- id: hex_guanning
+  cost:
+    omen: 1
+- id: hex_donglin
+  cost:
+    omen: 1
+- id: hex_county
+  cost:
+    omen: 1
+- id: hex_gentry
+  cost:
+    omen: 1
+- id: demand
+  cost:
+    time: 2
+    mail: 1
+  signal: 13
+- id: abridge
+  cost:
+    time: 1
+    seal: 1
+  signal: 12
+- id: endorse
+  cost:
+    time: 4
+    mail: 1
+    capital: 2
+  signal: 0
+- id: advance_pay
+  cost:
+    time: 3
+    seal: 1
+  signal: 0
+- id: vague
+  cost:
+    time: 1
+    mail: 1
+  signal: 9
+- id: defend
+  cost:
+    time: 5
+    seal: 1
+    capital: 2
+  signal: 13
+- id: unsigned
+  cost:
+    time: 1
+    mail: 1
+  signal: 10
+- id: voucher
+  cost:
+    time: 3
+    mail: 1
+    capital: 1
+  signal: 13
+runtime:
+  availability:
+    relief:
+      at_least:
+        loc_chongzhen: 0
+      below:
+        amnesty: 1
+        loc_chongzhen: 1
+    fund:
+      at_least:
+        loc_chongzhen: 0
+      below:
+        loc_chongzhen: 1
+      remaining: 2
+    levy_order:
+      at_least:
+        loc_chongzhen: 0
+      below:
+        levy: 1
+        loc_chongzhen: 1
+    purge:
+      at_least:
+        loc_chongzhen: 0
+      below:
+        mandate: 1
+        loc_chongzhen: 1
+        stay: 1
+      remaining: 3
+    retain:
+      at_least:
+        loc_chongzhen: 0
+      below:
+        stay: 1
+        loc_chongzhen: 1
+        mandate: 1
+      remaining: 3
+    audit_order:
+      at_least:
+        clock: 1
+        loc_chongzhen: 1
+      below:
+        loc_chongzhen: 2
+        audit: 1
+    summon:
+      at_least:
+        clock: 2
+        loc_chongzhen: 0
+      below:
+        review: 1
+        loc_chongzhen: 1
+      remaining: 3
+    to_grand:
+      at_least:
+        loc_chongzhen: 0
+      below:
+        loc_chongzhen: 1
+      remaining: 2
+    to_palace:
+      at_least:
+        loc_chongzhen: 1
+      below:
+        loc_chongzhen: 2
+      remaining: 2
+    present:
+      at_least:
+        loc_silijian: 0
+      below:
+        loc_silijian: 1
+    hold:
+      at_least:
+        loc_silijian: 0
+      below:
+        loc_silijian: 1
+    polish:
+      at_least:
+        clock: 1
+        loc_silijian: 0
+      below:
+        loc_silijian: 1
+    pass_order:
+      at_least:
+        warrant: 1
+        loc_silijian: 0
+      below:
+        loc_silijian: 1
+    tip:
+      at_least:
+        loc_silijian: 3
+      below:
+        loc_silijian: 4
+    sweep:
+      at_least:
+        mandate: 1
+        loc_silijian: 0
+      below:
+        settled: 1
+        loc_silijian: 1
+    staff:
+      at_least:
+        stay: 1
+        loc_silijian: 0
+      below:
+        settled: 1
+        loc_silijian: 1
+    incognito:
+      at_least:
+        loc_silijian: 0
+      below:
+        loc_silijian: 1
+      remaining: 2
+    back_duty:
+      at_least:
+        loc_silijian: 3
+      below:
+        loc_silijian: 4
+      remaining: 2
+    draft:
+      at_least:
+        loc_cabinet: 1
+      below:
+        loc_cabinet: 2
+    mediate:
+      at_least:
+        loc_cabinet: 1
+      below:
+        loc_cabinet: 2
+    join:
+      at_least:
+        clock: 1
+    remit:
+      at_least:
+        silver: 2
+        authorized: 1
+        arrears: 2
+        loc_hubu: 2
+      below:
+        loc_hubu: 3
+    tax:
+      at_least:
+        loc_hubu: 2
+      below:
+        loc_hubu: 3
+    fight:
+      below:
+        arrested: 1
+        mutiny: 1
+    parley:
+      at_least:
+        clock: 1
+      below:
+        arrested: 1
+    bond:
+      below:
+        arrested: 1
+    accuse:
+      at_least:
+        clock: 1
+        loc_donglin: 1
+      below:
+        loc_donglin: 2
+    impeach:
+      remaining: 5
+    leak:
+      at_least:
+        loc_donglin: 3
+      below:
+        loc_donglin: 4
+    to_tea:
+      at_least:
+        loc_donglin: 1
+      below:
+        loc_donglin: 2
+      remaining: 2
+    to_office:
+      at_least:
+        loc_donglin: 3
+      below:
+        loc_donglin: 4
+      remaining: 2
+    skim:
+      remaining: 3
+    trophy:
+      at_least:
+        clock: 1
+      remaining: 3
+      below:
+        unrest: 7
+    feed:
+      at_least:
+        amnesty: 1
+    store:
+      at_least:
+        loc_gentry: 6
+      below:
+        hunger: 5
+    gift:
+      at_least:
+        grain: 2
+        loc_gentry: 6
+      below:
+        loc_gentry: 7
+    collude:
+      at_least:
+        clock: 1
+    verify:
+      at_least:
+        loc_donglin: 3
+      below:
+        loc_donglin: 4
+    demand:
+      remaining: 2
+      below:
+        loc_chongzhen: 1
+    endorse:
+      at_least:
+        clock: 1
+    advance_pay:
+      at_least:
+        authorized: 1
+        silver: 1
+        arrears: 1
+      below:
+        loc_hubu: 3
+    defend:
+      at_least:
+        clock: 2
+      below:
+        arrested: 1
+      remaining: 2
+    abridge:
+      at_least:
+        loc_silijian: 0
+      below:
+        loc_silijian: 1

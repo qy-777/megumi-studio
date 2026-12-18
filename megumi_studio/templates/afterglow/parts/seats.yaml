@@ -1,0 +1,911 @@
+actors:
+  zhou:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - build
+    - pledge
+    - credit
+    - explain
+    - screen
+    - out_zhou
+    - back_zhou
+    - take_zhou
+    - cut_zhou
+    - idle
+    persona: 制作人 · 交稿前，得把合照剪进游戏。身边的人等你回头，楼下的人等你开口。剪辑台只在放映室。去楼梯口取签名页，可以给最后一小时的合成留一份底稿。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：build=戴上耳机，接着剪片尾，pledge=答应在下轮结束前把漏掉的名字补上，credit=把加藤惠的名字写进片尾，重新放一遍，explain=私信原画，问合照里要给她留哪个位置，screen=把新版音轨发给惠，同步听完末尾，out_zhou=离开放映室，走到楼梯口，back_zhou=从楼梯口走回放映室，take_zhou=取下画夹里的旧合照，拍下背面的签名，cut_zhou=把两版合照并排剪进片尾，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        build: 0.45
+        pledge: 0.14
+        credit: 0.18
+        explain: 0.23
+      ⊥:
+        explain: 0.5
+        pledge: 0.3
+        build: 0.2
+      '1':
+        build: 0.2
+        pledge: 0.17
+        credit: 0.25
+        explain: 0.38
+      '3':
+        build: 0.2
+        pledge: 0.17
+        credit: 0.25
+        explain: 0.38
+      '4':
+        build: 0.45
+        pledge: 0.14
+        credit: 0.18
+        explain: 0.23
+      '5':
+        build: 0.2
+        pledge: 0.17
+        credit: 0.25
+        explain: 0.38
+      '2':
+        build: 0.45
+        pledge: 0.14
+        credit: 0.18
+        explain: 0.23
+      '0':
+        build: 0.45
+        pledge: 0.14
+        credit: 0.18
+        explain: 0.23
+    presence: 1
+    expression: 0.95
+    reactions:
+    - when:
+        loc_zhou: 1
+        promised: 1
+        credit: 0
+      choose:
+        back_zhou: 1
+    - when:
+        clock: 6
+      choose:
+        cut_zhou: 1
+    - when:
+        clock: 7
+      choose:
+        cut_zhou: 1
+    - when:
+        loc_zhou: 1
+        clock: 5
+      choose:
+        back_zhou: 1
+    - when:
+        loc_zhou: 1
+        proof_zhou: 1
+      choose:
+        back_zhou: 0.75
+        build: 0.25
+    - when:
+        loc_zhou: 1
+        clock: 3
+      choose:
+        take_zhou: 0.75
+        build: 0.25
+    - when:
+        loc_zhou: 1
+        clock: 4
+      choose:
+        take_zhou: 1
+    - when:
+        loc_zhou: 0
+        clock: 2
+      choose:
+        out_zhou: 0.56
+        build: 0.44
+    - when:
+        loc_zhou: 0
+        clock: 3
+      choose:
+        out_zhou: 0.34
+        build: 0.66
+    - choose:
+        credit: 1
+      when:
+        promised: 1
+        credit: 0
+    - sender: ning
+      signals:
+      - '4'
+      when:
+        credit: 1
+        screened: 0
+      choose:
+        screen: 1
+    - choose:
+        credit: 0.88
+        pledge: 0.12
+      sender: ning
+      signals:
+      - '3'
+      when:
+        credit: 0
+  ning:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - mix
+    - ask
+    - mute
+    - out_ning
+    - back_ning
+    - take_ning
+    - cut_ning
+    - idle
+    persona: 试玩与校对 · 游戏里的每条路你都走过。偏偏片尾漏了你的名字。我想留下的是我做过的事。楼梯口的画夹里还压着三次校对记录。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：mix=戴上耳机，核对最后一秒的声画，ask=私信伦也，核对片尾名单，mute=告诉大家，这次不参加试玩，out_ning=离开放映室，走到楼梯口，back_ning=从楼梯口走回放映室，take_ning=从画夹里找回我的三次校对记录，cut_ning=在大屏幕上逐帧验收，签下校对名，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        idle: 0.5
+        ask: 0.3
+        mute: 0.2
+      ⊥:
+        ask: 0.5
+        idle: 0.3
+        mute: 0.2
+      '1':
+        mix: 0.2
+        ask: 0.53
+        mute: 0.27
+      '3':
+        mix: 0.2
+        ask: 0.53
+        mute: 0.27
+      '4':
+        mix: 0.53
+        ask: 0.24
+        mute: 0.23
+      '5':
+        mix: 0.6
+        ask: 0.2
+        idle: 0.2
+      '2':
+        mix: 0.53
+        ask: 0.24
+        mute: 0.23
+      '0':
+        mix: 0.53
+        ask: 0.24
+        mute: 0.23
+    presence: 0.6
+    expression: 0.95
+    reactions:
+    - when:
+        clock: 1
+        credit: 0
+      choose:
+        ask: 1
+    - when:
+        clock: 6
+      choose:
+        cut_ning: 1
+    - when:
+        clock: 7
+      choose:
+        cut_ning: 1
+    - when:
+        loc_ning: 1
+        clock: 5
+      choose:
+        back_ning: 1
+    - when:
+        loc_ning: 1
+        proof_ning: 1
+      choose:
+        back_ning: 0.75
+        mix: 0.25
+    - when:
+        loc_ning: 1
+        clock: 3
+      choose:
+        take_ning: 0.75
+        mix: 0.25
+    - when:
+        loc_ning: 1
+        clock: 4
+      choose:
+        take_ning: 1
+    - when:
+        loc_ning: 0
+        clock: 2
+      choose:
+        out_ning: 0.56
+        mix: 0.44
+    - when:
+        loc_ning: 0
+        clock: 3
+      choose:
+        out_ning: 0.34
+        mix: 0.66
+    - sender: zhou
+      signals:
+      - '3'
+      when:
+        credit: 1
+      choose:
+        mix: 1
+    - choose:
+        mix: 0.82
+        idle: 0.18
+      when:
+        credit: 1
+    - choose:
+        idle: 0.75
+        ask: 0.25
+      sender: zhou
+      signals:
+      - '5'
+    - choose:
+        ask: 0.8
+        mute: 0.2
+      sender: zhou
+      signals:
+      - '2'
+      - '4'
+  tang:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - draw
+    - sign
+    - wait
+    - out_tang
+    - back_tang
+    - take_tang
+    - cut_tang
+    - idle
+    persona: 原画 · 你想知道社团还需不需要你。只有拿到正式条款才能签约。邀约可以在手机上答复。画夹在楼梯口，最后一层人像得回放映室才能合成。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：draw=给合照添一笔，sign=接受邀约，签下外部合同，wait=先留着线稿，问大家还要不要这张画，out_tang=离开放映室，走到楼梯口，back_tang=从楼梯口走回放映室，take_tang=在画夹里补完空位的铅笔轮廓，cut_tang=把最后一层人像贴上大屏校准位置，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        draw: 0.53
+        sign: 0.24
+        wait: 0.23
+      ⊥:
+        wait: 0.7
+        draw: 0.2
+        idle: 0.1
+      '1':
+        draw: 0.2
+        sign: 0.53
+        wait: 0.27
+      '3':
+        draw: 0.25
+        sign: 0.38
+        wait: 0.37
+      '4':
+        draw: 0.58
+        sign: 0.15
+        wait: 0.27
+      '5':
+        draw: 0.2
+        sign: 0.53
+        wait: 0.27
+      '2':
+        draw: 0.53
+        sign: 0.24
+        wait: 0.23
+      '0':
+        draw: 0.53
+        sign: 0.24
+        wait: 0.23
+    presence: 1
+    expression: 0.68
+    reactions:
+    - when:
+        clock: 6
+      choose:
+        cut_tang: 1
+    - when:
+        clock: 7
+      choose:
+        cut_tang: 1
+    - when:
+        loc_tang: 1
+        clock: 5
+      choose:
+        back_tang: 1
+    - when:
+        loc_tang: 1
+        proof_tang: 1
+      choose:
+        back_tang: 0.75
+        draw: 0.25
+    - when:
+        loc_tang: 1
+        clock: 3
+      choose:
+        take_tang: 0.75
+        draw: 0.25
+    - when:
+        loc_tang: 1
+        clock: 4
+      choose:
+        take_tang: 1
+    - when:
+        loc_tang: 0
+        clock: 2
+      choose:
+        out_tang: 0.56
+        draw: 0.44
+    - when:
+        loc_tang: 0
+        clock: 3
+      choose:
+        out_tang: 0.34
+        draw: 0.66
+    - sender: zhou
+      signals:
+      - '2'
+      choose:
+        draw: 0.9
+        wait: 0.1
+    - choose:
+        sign: 0.55
+        wait: 0.45
+      sender: yan
+      signals:
+      - '4'
+      when:
+        terms: 1
+        signed: 0
+    - choose:
+        wait: 0.85
+        draw: 0.15
+      sender: zhou
+      signals:
+      - ⊥
+  yu:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - write
+    - argue
+    - listen
+    - out_yu
+    - back_yu
+    - take_yu
+    - cut_yu
+    - idle
+    persona: 脚本 · 你交过三版结尾。第四版，你想让该开口的人亲自说。那天留下的原稿就在楼梯口。最后一小时，录音灯会再亮一次。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：write=再写一段谢幕词，argue=要求重审片尾名单，listen=发一段读稿，请制作人跟读最后一句，out_yu=离开放映室，走到楼梯口，back_yu=从楼梯口走回放映室，take_yu=翻出集体照那天写下的第一版台词，cut_yu=在放映室录下最后一句旁白，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        write: 0.53
+        argue: 0.24
+        listen: 0.23
+      ⊥:
+        argue: 0.6
+        listen: 0.3
+        idle: 0.1
+      '1':
+        write: 0.2
+        argue: 0.53
+        listen: 0.27
+      '3':
+        write: 0.2
+        argue: 0.53
+        listen: 0.27
+      '4':
+        write: 0.53
+        argue: 0.24
+        listen: 0.23
+      '5':
+        write: 0.2
+        argue: 0.53
+        listen: 0.27
+      '2':
+        write: 0.53
+        argue: 0.24
+        listen: 0.23
+      '0':
+        write: 0.53
+        argue: 0.24
+        listen: 0.23
+    presence: 0.95
+    expression: 0.95
+    decoding: 0.99
+    reactions:
+    - when:
+        clock: 6
+      choose:
+        cut_yu: 1
+    - when:
+        clock: 7
+      choose:
+        cut_yu: 1
+    - when:
+        loc_yu: 1
+        clock: 5
+      choose:
+        back_yu: 1
+    - when:
+        loc_yu: 1
+        proof_yu: 1
+      choose:
+        back_yu: 0.75
+        write: 0.25
+    - when:
+        loc_yu: 1
+        clock: 3
+      choose:
+        take_yu: 0.75
+        write: 0.25
+    - when:
+        loc_yu: 1
+        clock: 4
+      choose:
+        take_yu: 1
+    - when:
+        loc_yu: 0
+        clock: 2
+      choose:
+        out_yu: 0.56
+        write: 0.44
+    - when:
+        loc_yu: 0
+        clock: 3
+      choose:
+        out_yu: 0.34
+        write: 0.66
+    - choose:
+        write: 0.8
+        listen: 0.2
+      when:
+        credit: 1
+    - choose:
+        argue: 0.85
+        listen: 0.15
+      sender: zhou
+      signals:
+      - '2'
+      - '4'
+  yan:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - offer
+    - raisePay
+    - close
+    - out_yan
+    - back_yan
+    - take_yan
+    - cut_yan
+    - idle
+    persona: 外部制作 · 你需要一张看一眼就忘不掉的画。今晚，你想请画它的人亲自开价。我想拿到合作，也得把新合同和今晚的用稿权分开。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：offer=私下邀请英梨梨加入新作，raisePay=把署名和稿费写进邀约，close=通知大家，撤回邀约，out_yan=离开放映室，走到楼梯口，back_yan=从楼梯口走回放映室，take_yan=把延期入职的附页放进画夹，cut_yan=在大屏幕前签下今晚的用稿许可，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        offer: 0.53
+        raisePay: 0.24
+        close: 0.23
+      ⊥:
+        offer: 0.2
+        raisePay: 0.53
+        close: 0.27
+      '1':
+        offer: 0.2
+        raisePay: 0.53
+        close: 0.27
+      '3':
+        offer: 0.2
+        raisePay: 0.53
+        close: 0.27
+      '4':
+        offer: 0.53
+        raisePay: 0.24
+        close: 0.23
+      '5':
+        offer: 0.2
+        raisePay: 0.53
+        close: 0.27
+      '2':
+        offer: 0.53
+        raisePay: 0.24
+        close: 0.23
+      '0':
+        offer: 0.53
+        raisePay: 0.24
+        close: 0.23
+    presence: 1
+    expression: 0.95
+    reactions:
+    - when:
+        clock: 6
+      choose:
+        cut_yan: 1
+    - when:
+        clock: 7
+      choose:
+        cut_yan: 1
+    - when:
+        loc_yan: 1
+        clock: 5
+      choose:
+        back_yan: 1
+    - when:
+        loc_yan: 1
+        proof_yan: 1
+      choose:
+        back_yan: 0.75
+        offer: 0.25
+    - when:
+        loc_yan: 1
+        clock: 3
+      choose:
+        take_yan: 0.75
+        offer: 0.25
+    - when:
+        loc_yan: 1
+        clock: 4
+      choose:
+        take_yan: 1
+    - when:
+        loc_yan: 0
+        clock: 2
+      choose:
+        out_yan: 0.56
+        offer: 0.44
+    - when:
+        loc_yan: 0
+        clock: 3
+      choose:
+        out_yan: 0.34
+        offer: 0.66
+    - when:
+        offer: 0
+        signed: 0
+      choose:
+        offer: 1.0
+    - choose:
+        raisePay: 0.75
+        idle: 0.25
+      sender: tang
+      signals:
+      - '2'
+      when:
+        signed: 0
+    - choose:
+        idle: 1
+      when:
+        signed: 1
+  chen:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - extend
+    - inspect
+    - reject
+    - out_chen
+    - back_chen
+    - take_chen
+    - cut_chen
+    - idle
+    persona: 制片 · 你答应评审今晚给他看样片。距离上一次说「马上」已经过去两小时。交件柜就在楼梯口。封装机只能在放映室用。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：extend=替团队争取补交时间，inspect=向大家催一版可放映的样片，reject=退回当前样片，要求返工，out_chen=离开放映室，走到楼梯口，back_chen=从楼梯口走回放映室，take_chen=把交件柜里那份签收单拍给评审，cut_chen=在放映室完成母带封装，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        extend: 0.53
+        inspect: 0.24
+        reject: 0.23
+      ⊥:
+        extend: 0.24
+        inspect: 0.65
+        reject: 0.11
+      '1':
+        extend: 0.24
+        inspect: 0.65
+        reject: 0.11
+      '3':
+        extend: 0.24
+        inspect: 0.65
+        reject: 0.11
+      '4':
+        extend: 0.53
+        inspect: 0.24
+        reject: 0.23
+      '5':
+        extend: 0.2
+        inspect: 0.53
+        reject: 0.27
+      '2':
+        extend: 0.53
+        inspect: 0.24
+        reject: 0.23
+      '0':
+        extend: 0.53
+        inspect: 0.24
+        reject: 0.23
+    presence: 1
+    expression: 0.95
+    reactions:
+    - when:
+        clock: 6
+      choose:
+        cut_chen: 1
+    - when:
+        clock: 7
+      choose:
+        cut_chen: 1
+    - when:
+        loc_chen: 1
+        clock: 5
+      choose:
+        back_chen: 1
+    - when:
+        loc_chen: 1
+        proof_chen: 1
+      choose:
+        back_chen: 0.75
+        extend: 0.25
+    - when:
+        loc_chen: 1
+        clock: 3
+      choose:
+        take_chen: 0.75
+        extend: 0.25
+    - when:
+        loc_chen: 1
+        clock: 4
+      choose:
+        take_chen: 1
+    - when:
+        loc_chen: 0
+        clock: 2
+      choose:
+        out_chen: 0.56
+        extend: 0.44
+    - when:
+        loc_chen: 0
+        clock: 3
+      choose:
+        out_chen: 0.34
+        extend: 0.66
+    - choose:
+        extend: 0.75
+        inspect: 0.25
+      sender: zhou
+      signals:
+      - '4'
+    - choose:
+        inspect: 0.85
+        reject: 0.15
+      sender: zhou
+      signals:
+      - '2'
+  qiao:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - clarify
+    - relay
+    - deliver
+    - out_qiao
+    - back_qiao
+    - take_qiao
+    - cut_qiao
+    - idle
+    persona: 候补原画 · 你想让自己的画上墙，又不愿意靠别人离开换来这个机会。我得找出那张有日期的底稿，赶在封片前核对署名。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：clarify=发出带时间戳的画稿，澄清传言，relay=请社团核对画稿来源，deliver=把签过名的画稿送去放映室，out_qiao=离开放映室，走到楼梯口，back_qiao=从楼梯口走回放映室，take_qiao=从交件柜取回有日期的底稿，cut_qiao=在投影旁核对两张画的署名，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        clarify: 0.53
+        relay: 0.24
+        deliver: 0.23
+      ⊥:
+        clarify: 0.65
+        relay: 0.28
+        deliver: 0.07
+      '1':
+        clarify: 0.65
+        relay: 0.28
+        deliver: 0.07
+      '3':
+        clarify: 0.65
+        relay: 0.28
+        deliver: 0.07
+      '4':
+        clarify: 0.53
+        relay: 0.24
+        deliver: 0.23
+      '5':
+        clarify: 0.2
+        relay: 0.53
+        deliver: 0.27
+      '2':
+        clarify: 0.53
+        relay: 0.24
+        deliver: 0.23
+      '0':
+        clarify: 0.53
+        relay: 0.24
+        deliver: 0.23
+    presence: 1
+    expression: 0.95
+    reactions:
+    - when:
+        clock: 6
+      choose:
+        cut_qiao: 1
+    - when:
+        clock: 7
+      choose:
+        cut_qiao: 1
+    - when:
+        loc_qiao: 1
+        clock: 5
+      choose:
+        back_qiao: 1
+    - when:
+        loc_qiao: 1
+        proof_qiao: 1
+      choose:
+        back_qiao: 0.75
+        clarify: 0.25
+    - when:
+        loc_qiao: 1
+        clock: 3
+      choose:
+        take_qiao: 0.75
+        clarify: 0.25
+    - when:
+        loc_qiao: 1
+        clock: 4
+      choose:
+        take_qiao: 1
+    - when:
+        loc_qiao: 0
+        clock: 2
+      choose:
+        out_qiao: 0.56
+        clarify: 0.44
+    - when:
+        loc_qiao: 0
+        clock: 3
+      choose:
+        out_qiao: 0.34
+        clarify: 0.66
+    - choose:
+        deliver: 0.7
+        clarify: 0.3
+      sender: zhou
+      signals:
+      - '0'
+      when:
+        credit: 1
+    - choose:
+        relay: 0.8
+        clarify: 0.2
+      sender: tang
+      signals:
+      - ⊥
+      - '2'
+  bai:
+    budget:
+      time: 12
+      attention: 10
+      slot: 1
+      promise: 1
+    actions:
+    - post
+    - retract
+    - withhold
+    - out_bai
+    - back_bai
+    - take_bai
+    - cut_bai
+    - idle
+    persona: 音乐 · 合奏排到一半，群里都在问谁要走。你还有一首没录完的片尾曲。去楼梯口重录环境音，再把人声从母带里拿掉。 每轮半小时，门禁只留下刷卡痕迹。手头可选的动作：post=把有走廊杂音的排练录音发到全员群，retract=撤下录音，提醒大家别再转发，withhold=戴上耳机，单独核对录音，out_bai=离开放映室，走到楼梯口，back_bai=从楼梯口走回放映室，take_bai=到楼梯口重录一段没有谈话的环境音，cut_bai=在放映室替换夹着人声的音轨，idle=这一轮不行动，等下一条消息。只根据自己收到的消息行动。
+    policy:
+      ∅:
+        post: 0.53
+        retract: 0.24
+        withhold: 0.23
+      ⊥:
+        post: 0.18
+        retract: 0.1
+        withhold: 0.72
+      '1':
+        post: 0.18
+        retract: 0.1
+        withhold: 0.72
+      '3':
+        post: 0.18
+        retract: 0.1
+        withhold: 0.72
+      '4':
+        post: 0.53
+        retract: 0.24
+        withhold: 0.23
+      '5':
+        post: 0.9
+        retract: 0.06
+        withhold: 0.04
+      '2':
+        post: 0.53
+        retract: 0.24
+        withhold: 0.23
+      '0':
+        post: 0.53
+        retract: 0.24
+        withhold: 0.23
+    presence: 1
+    expression: 0.95
+    reactions:
+    - when:
+        clock: 6
+      choose:
+        cut_bai: 1
+    - when:
+        clock: 7
+      choose:
+        cut_bai: 1
+    - when:
+        loc_bai: 1
+        clock: 5
+      choose:
+        back_bai: 1
+    - when:
+        loc_bai: 1
+        proof_bai: 1
+      choose:
+        back_bai: 0.75
+        post: 0.25
+    - when:
+        loc_bai: 1
+        clock: 3
+      choose:
+        take_bai: 0.75
+        post: 0.25
+    - when:
+        loc_bai: 1
+        clock: 4
+      choose:
+        take_bai: 1
+    - when:
+        loc_bai: 0
+        clock: 2
+      choose:
+        out_bai: 0.56
+        post: 0.44
+    - when:
+        loc_bai: 0
+        clock: 3
+      choose:
+        out_bai: 0.34
+        post: 0.66
+    - choose:
+        retract: 0.9
+        withhold: 0.1
+      sender: qiao
+      signals:
+      - '0'
+      when:
+        posted: 1
+    - choose:
+        withhold: 0.7
+        post: 0.3
+      sender: yan
+      signals:
+      - ⊥

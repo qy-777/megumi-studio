@@ -1,0 +1,35 @@
+{
+  "format": "megumi-mod",
+  "version": 1,
+  "name": "relay_broadcast_demo",
+  "title": "同步广播演示 · 盲选齐出",
+  "summary": "同时多动作组合、private/broadcast 路由、延迟泄漏、局内加密与二阶回执的最小可玩范例。",
+  "actors": ["a", "b", "c", "d"],
+  "engine": {
+    "initial_budget": [6, 6],
+    "active_actors": "hooks:demo_active",
+    "feasible": "hooks:demo_feasible",
+    "resolver": "hooks:demo_resolver",
+    "visibility": "hooks:demo_visibility",
+    "events": {
+      "simultaneous": true,
+      "default_scope": "private",
+      "scopes": {
+        "whisper": "private",
+        "broadcast": "broadcast",
+        "encrypt": "group",
+        "relay": "ambient",
+        "idle": "private"
+      },
+      "groups": {"circle": [0, 1, 2]},
+      "mutex": [["broadcast", "whisper"]],
+      "ambient_detection": 0.9,
+      "receipt_visible": true,
+      "relay": true,
+      "bundle_policy": "hooks:demo_bundles",
+      "interventions": {
+        "noiseless_out": [{"set": "channel", "value": "hooks:NoiselessOut"}]
+      }
+    }
+  }
+}

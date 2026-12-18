@@ -1,0 +1,445 @@
+actors:
+  chongzhen:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - relief
+    - fund
+    - levy_order
+    - purge
+    - retain
+    - audit_order
+    - summon
+    - to_grand
+    - to_palace
+    - demand
+    - idle
+    persona: 签发勘合不等于银车到营。你能看到的是递到御前的那一份。 relief 蠲免灾县本季加派；fund 签发辽饷勘合；levy_order 催征辽饷；purge 追夺魏忠贤旧部印信；retain 留用旧吏，责成清册；audit_order 与首辅当面核账，留下查验记录；summon 先扣帅印，约两季后会审；to_grand
+      移驻内阁值房；to_palace 移驻乾清宫；demand 单独召掌印人，限下季交领饷联；idle 本季按兵不动
+    reactions:
+    - sender: silijian
+      signals:
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - ⊥
+      choose:
+        demand: 0.55
+        to_grand: 0.3
+        summon: 0.15
+    - choose:
+        purge: 0.45
+        retain: 0.3
+        relief: 0.25
+      when:
+        clock: 0
+    - choose:
+        audit_order: 1.0
+      when:
+        loc_chongzhen: 1
+        audit: 0
+    - choose:
+        to_palace: 1.0
+      when:
+        loc_chongzhen: 1
+    - choose:
+        summon: 0.62
+        to_grand: 0.38
+      sender: silijian
+      signals:
+      - '4'
+    - choose:
+        fund: 1.0
+      sender: silijian
+      signals:
+      - '1'
+    - choose:
+        fund: 0.25
+        levy_order: 0.1590909
+        relief: 0.1818182
+        summon: 0.1818182
+        to_grand: 0.1363636
+        idle: 0.0909091
+  silijian:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - present
+    - hold
+    - polish
+    - pass_order
+    - tip
+    - sweep
+    - staff
+    - incognito
+    - back_duty
+    - abridge
+    - idle
+    persona: 内廷 · 魏忠贤留下的旧吏记得每张驿单。他们也知道，哪份急报最适合压到明天。 present 保留经手人，原卷随急折上呈；hold 压下急折，称尚待补印；polish 把往来节略改成私议和款；pass_order 转发御批，催户部验印；tip 避人耳目，当面递给言官；sweep 清洗旧网，换发新印；staff
+      留下识字的旧书吏；incognito 移驻京城茶楼；back_duty 移驻乾清宫；abridge 摘抄正文，扣住有批注的末页；idle 本季按兵不动
+    reactions:
+    - sender: chongzhen
+      signals:
+      - '13'
+      choose:
+        present: 0.55
+        abridge: 0.3
+        hold: 0.15
+    - sender: hubu
+      signals:
+      - '13'
+      choose:
+        present: 0.75
+        hold: 0.25
+    - sender: guanning
+      signals:
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - ⊥
+      choose:
+        abridge: 0.4
+        polish: 0.35
+        hold: 0.25
+    - sender: guanning
+      signals:
+      - '2'
+      choose:
+        present: 0.8
+        hold: 0.2
+    - sender: county
+      signals:
+      - '10'
+      - '12'
+      choose:
+        abridge: 0.7
+        hold: 0.3
+    - sender: county
+      signals:
+      - '1'
+      choose:
+        present: 0.8
+        hold: 0.2
+    - choose:
+        sweep: 1.0
+      when:
+        mandate: 1
+        settled: 0
+    - sender: guanning
+      signals:
+      - '4'
+      choose:
+        polish: 0.8
+        present: 0.2
+    - choose:
+        staff: 1.0
+      when:
+        stay: 1
+        settled: 0
+    - choose:
+        pass_order: 1.0
+      when:
+        warrant: 1
+        jam: 0
+    - choose:
+        tip: 0.45
+        back_duty: 0.55
+      when:
+        loc_silijian: 3
+    - choose:
+        back_duty: 1.0
+      when:
+        loc_silijian: 3
+    - choose:
+        polish: 0.7
+        present: 0.3
+      sender: donglin
+      signals:
+      - '3'
+    - choose:
+        present: 0.47
+        hold: 0.24
+        polish: 0.19
+        incognito: 0.1
+  cabinet:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - draft
+    - mediate
+    - join
+    - endorse
+    - idle
+    persona: 票拟 · 户部要你签字，言官要你署名。朱批落下来时，谁愿意在原稿上留名？ draft 票拟分批解饷；mediate 会签止争；join 联署弹章；endorse 单独面圣，为主帅具保；idle 本季按兵不动
+    reactions:
+    - sender: guanning
+      signals:
+      - '11'
+      - '12'
+      - ⊥
+      choose:
+        endorse: 0.35
+        join: 0.4
+        mediate: 0.25
+    - choose:
+        join: 0.67
+        mediate: 0.33
+      sender: guanning
+      signals:
+      - '4'
+    - choose:
+        mediate: 1.0
+      sender: guanning
+      signals:
+      - '0'
+    - choose:
+        draft: 1.0
+      sender: silijian
+      signals:
+      - '2'
+    - choose:
+        draft: 0.3766234
+        mediate: 0.3896104
+        join: 0.2337662
+    - choose:
+        draft: 1
+  hubu:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - remit
+    - tax
+    - plead
+    - advance_pay
+    - voucher
+    - idle
+    persona: 钱粮 · 你知道银库的底数。发往山海关的银子，可能正是县里等着买粮的那一笔。 remit 凭勘合发一车饷；tax 按册筹银；plead 报缺，求缓解；advance_pay 只发一半，给关宁留底单；voucher 拆出库底联，实名报实缺；idle 本季按兵不动
+    reactions:
+    - sender: guanning
+      signals:
+      - '9'
+      - '12'
+      choose:
+        plead: 0.7
+        voucher: 0.3
+    - sender: county
+      signals:
+      - '10'
+      - '12'
+      choose:
+        voucher: 0.4
+        tax: 0.6
+    - choose:
+        remit: 1.0
+      when:
+        authorized: 1
+    - choose:
+        tax: 1.0
+      sender: guanning
+      signals:
+      - '2'
+    - choose:
+        tax: 0.5
+        plead: 0.3863636
+        idle: 0.1136364
+    - choose:
+        tax: 1
+  guanning:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - request
+    - fight
+    - parley
+    - bond
+    - vague
+    - defend
+    - idle
+    persona: 关宁 · 关外的烽火和营里的欠条都是真的。能否拿一封试探口风的信换来喘息？ request 附上军册，逐项索要饷银回执；fight 出关迎击；parley 私托阁臣探问议和底线；bond 密递军令状，请阁臣担保；vague 只写「军需难继」，不报欠数；defend 自解兵符作保，呈交往来底簿；idle
+      本季按兵不动
+    reactions:
+    - sender: cabinet
+      signals:
+      - '3'
+      choose:
+        defend: 0.6
+        bond: 0.4
+    - choose:
+        fight: 0.45
+        parley: 0.55
+      sender: heaven
+      signals:
+      - '2'
+    - choose:
+        request: 1.0
+      when:
+        clock: 0
+    - choose:
+        request: 0.2
+        vague: 0.25
+        bond: 0.15
+        fight: 0.2
+        parley: 0.2
+  donglin:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - accuse
+    - impeach
+    - verify
+    - leak
+    - to_tea
+    - to_office
+    - idle
+    persona: 言路 · 你能看见谁递了密札。拿不到正文时，具名参劾还是等证人回来？ accuse 据往来簿参劾边帅；impeach 请查魏氏旧簿；verify 询证驿卒，核对副封；leak 茶楼递话，借乡议造势；to_tea 移驻京城茶楼；to_office 移驻内阁值房；idle 本季按兵不动
+    reactions:
+    - sender: guanning
+      signals:
+      - ⊥
+      choose:
+        accuse: 0.45
+        to_tea: 0.35
+        verify: 0.2
+    - choose:
+        accuse: 1.0
+      sender: silijian
+      signals:
+      - '3'
+    - choose:
+        impeach: 1.0
+      when:
+        clock: 0
+    - choose:
+        leak: 0.4
+        to_office: 0.6
+      when:
+        loc_donglin: 3
+    - choose:
+        impeach: 0.3
+        verify: 0.17
+        accuse: 0.15
+        to_tea: 0.21
+        idle: 0.17
+    - choose:
+        to_office: 1
+  county:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - skim
+    - false_report
+    - trophy
+    - feed
+    - truth
+    - unsigned
+    - idle
+    persona: 旧粮册已经送上去了，城门口还有人在排队。是重报，还是先借粮？ skim 照册加派，截下脚费；false_report 报秋收尚可，隐去逃户；trophy 杀良冒功，虚报剿获；feed 依旨开仓赈济；truth 按实报灾，送交户册；unsigned 报民心浮动，隐去催粮经手人；idle 本季按兵不动
+    reactions:
+    - sender: hubu
+      signals:
+      - '1'
+      choose:
+        unsigned: 0.45
+        truth: 0.3
+        skim: 0.25
+    - choose:
+        feed: 0.68
+        skim: 0.32
+      when:
+        amnesty: 1
+    - choose:
+        truth: 1.0
+      sender: heaven
+      signals:
+      - '1'
+    - choose:
+        skim: 0.2987013
+        false_report: 0.2207792
+        truth: 0.2857143
+        trophy: 0.0909091
+        idle: 0.1038961
+  gentry:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 12
+    actions:
+    - store
+    - gift
+    - shift
+    - collude
+    - idle
+    persona: 乡仓 · 田册在案，谷在你手。把本乡的缺额推给佃户，也许能保住今年的家底。 store 封仓待价；gift 运私粮至县衙；shift 托人把优免摊给佃户；collude 私联言官，请保田契；idle 本季按兵不动
+    reactions:
+    - sender: county
+      signals:
+      - '2'
+      choose:
+        gift: 0.35
+        store: 0.65
+    - sender: county
+      signals:
+      - '2'
+      choose:
+        gift: 0.6
+        store: 0.4
+    - choose:
+        store: 0.26
+        gift: 0.25
+        shift: 0.25
+        collude: 0.24
+  heaven:
+    budget:
+      time: 7
+      seal: 1
+      mail: 1
+      capital: 6
+      omen: 1
+    actions:
+    - drought
+    - plague
+    - uprise
+    - raid
+    - hex_chongzhen
+    - hex_silijian
+    - hex_cabinet
+    - hex_hubu
+    - hex_guanning
+    - hex_donglin
+    - hex_county
+    - hex_gentry
+    - idle
+    persona: 六枚灾筹，旱、疫、聚众、扰边由你择时。还可以点一个人，让他下季说不清楚。你不能替他挑说错的字。 drought 旱 · 令河渠断流；plague 疫 · 侵入驿路；uprise 盗 · 流民聚集；raid 边 · 后金扰边；hex_chongzhen 乱心 · 崇祯；hex_silijian 乱心
+      · 司礼监；hex_cabinet 乱心 · 内阁首辅；hex_hubu 乱心 · 户部尚书；hex_guanning 乱心 · 关宁主帅·袁崇焕；hex_donglin 乱心 · 东林言官；hex_county 乱心 · 县令；hex_gentry 乱心 · 乡绅；idle 本季按兵不动
+    reactions:
+    - choose:
+        drought: 0.2
+        plague: 0.2
+        uprise: 0.2
+        raid: 0.2
+        idle: 0.2
+    scoring_role: environment

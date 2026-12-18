@@ -1,0 +1,305 @@
+stage:
+  presentation:
+    title: 入局
+    renderer: folio
+    sections:
+      调度:
+      - relief
+      - levy_order
+      - fund
+      - draft
+      - remit
+      - advance_pay
+      - tax
+      - pass_order
+      - fight
+      - feed
+      - gift
+      - store
+      - skim
+      - shift
+      问证:
+      - demand
+      - summon
+      - audit_order
+      - verify
+      - defend
+      - voucher
+      - request
+      - truth
+      - bond
+      人事:
+      - purge
+      - retain
+      - sweep
+      - staff
+      - impeach
+      - accuse
+      - join
+      - mediate
+      - endorse
+      - trophy
+      呈递:
+      - present
+      - abridge
+      - polish
+      - hold
+      - tip
+      - vague
+      - parley
+      - plead
+      - unsigned
+      - false_report
+      - collude
+      - leak
+      走动:
+      - incognito
+      - back_duty
+      - to_grand
+      - to_palace
+      - to_tea
+      - to_office
+      天灾:
+      - drought
+      - plague
+      - uprise
+      - raid
+      乱心:
+      - hex_chongzhen
+      - hex_silijian
+      - hex_cabinet
+      - hex_hubu
+      - hex_guanning
+      - hex_donglin
+      - hex_county
+      - hex_gentry
+    annotations:
+      '9': 数目或限期没写明。
+      '10': 这份话没有人具名。
+      '11': 仅有口风，未见书契。
+      '12': 缺页，无法据此还原原文。
+      ⊥: 有往来痕迹，未见正文。
+      '4': 议款与签约有别。
+      '8': 请缓，没有明确的兑付日。
+    cues:
+    - actor: chongzhen
+      sender: silijian
+      symbols:
+      - '4'
+      - '11'
+      prompt: 谁签了字？是试探口风，还是已经落了印？留出两季，才有复查的余地。
+      actions:
+      - demand
+      - to_grand
+      - audit_order
+      - summon
+    - actor: chongzhen
+      sender: silijian
+      symbols:
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - ⊥
+      - '8'
+      prompt: 这张纸证明有人递过折子。要不要把缺的那一联追回来？
+      actions:
+      - demand
+      - audit_order
+      - to_grand
+      - to_palace
+    - actor: chongzhen
+      sender: silijian
+      symbols:
+      - '1'
+      prompt: 急报摆在案上。现在签发勘合，还是先问银车走到了哪里？
+      actions:
+      - fund
+      - demand
+      - audit_order
+    - actor: chongzhen
+      sender: cabinet
+      symbols:
+      - '3'
+      - '0'
+      prompt: 阁臣愿意在折上留名。你要查的是签名，还是签名背后的那笔钱？
+      actions:
+      - to_grand
+      - audit_order
+      - demand
+      - summon
+    - actor: silijian
+      sender: chongzhen
+      symbols:
+      - '13'
+      prompt: 御前问的是三联。少交一页能省下工夫，谁来担保其余两页？
+      actions:
+      - present
+      - abridge
+      - hold
+    - actor: silijian
+      sender: guanning
+      symbols:
+      - '2'
+      - '9'
+      - '11'
+      - '12'
+      - ⊥
+      prompt: 边营的信要过你的手。是否让皇帝也读到末尾的署名？
+      actions:
+      - present
+      - abridge
+      - polish
+      - hold
+    - actor: silijian
+      sender: county
+      symbols:
+      - '1'
+      - '10'
+      - '12'
+      prompt: 把县报和收条合递，还是仅呈你认为要紧的几行？
+      actions:
+      - present
+      - abridge
+      - hold
+    - actor: silijian
+      sender: hubu
+      symbols:
+      - '8'
+      - '13'
+      prompt: 银车和签押对不上。是先催发，还是先扣住公文？
+      actions:
+      - pass_order
+      - hold
+      - present
+    - actor: hubu
+      sender: guanning
+      symbols:
+      - '2'
+      - '9'
+      - '12'
+      prompt: 营门催的是能点收的银子。库中能否先发半车？
+      actions:
+      - remit
+      - advance_pay
+      - voucher
+      - plead
+    - actor: hubu
+      sender: county
+      symbols:
+      - '1'
+      - '10'
+      - '12'
+      prompt: 你缺的是现银，来报却少了经手人。要先筹钱，还是把底单递上去？
+      actions:
+      - voucher
+      - tax
+      - plead
+    - actor: hubu
+      sender: silijian
+      symbols:
+      - '2'
+      - '12'
+      prompt: 先看库里有没有勘合。若银子不够整车，能否先发一半？
+      actions:
+      - remit
+      - advance_pay
+      - plead
+    - actor: guanning
+      sender: cabinet
+      symbols:
+      - '3'
+      - '11'
+      - '12'
+      prompt: 阁中传来风声。交出印信申辩会暂离营务，守着城等消息又要多久？
+      actions:
+      - defend
+      - bond
+      - fight
+    - actor: guanning
+      sender: heaven
+      symbols:
+      - '2'
+      prompt: 边墙燃起烽火。粮饷够出关吗？若只托人探一探口风，谁会看见你递帖？
+      actions:
+      - fight
+      - request
+      - vague
+      - parley
+    - actor: guanning
+      sender: hubu
+      symbols:
+      - '0'
+      - '2'
+      - '8'
+      prompt: 将回单和营中花名册摊开，下一封信要不要写实数？
+      actions:
+      - request
+      - vague
+      - bond
+    - actor: cabinet
+      sender: guanning
+      symbols:
+      - '4'
+      - '0'
+      - '11'
+      - '12'
+      - ⊥
+      prompt: 你敢把自己的名字写在这封信下面吗？
+      actions:
+      - endorse
+      - join
+      - mediate
+    - actor: donglin
+      sender: guanning
+      symbols:
+      - ⊥
+      prompt: 递帖簿上只有两个名字。你可以先去茶楼寻驿卒，也可以据此参他一本。
+      actions:
+      - to_tea
+      - verify
+      - accuse
+    - actor: donglin
+      sender: silijian
+      symbols:
+      - '3'
+      - '11'
+      - '12'
+      prompt: 传话的人肯不肯具名？去茶楼找一位能认出封缄的人。
+      actions:
+      - verify
+      - to_tea
+      - accuse
+    - actor: county
+      sender: heaven
+      symbols:
+      - '1'
+      - '3'
+      - '8'
+      prompt: 城门外的人在等粮。是具名报灾、先开仓，还是只报一句民心浮动？
+      actions:
+      - truth
+      - unsigned
+      - feed
+      - false_report
+    - actor: county
+      sender: hubu
+      symbols:
+      - '1'
+      - '12'
+      prompt: 催征的时限到了。照册收，还是重报逃户？
+      actions:
+      - skim
+      - truth
+      - unsigned
+    - actor: gentry
+      sender: county
+      symbols:
+      - '2'
+      - '6'
+      prompt: 县里来借粮。开仓的车数可以当众点清，优免的缺额却要有人担。
+      actions:
+      - gift
+      - store
+      - shift
+    immersive: true

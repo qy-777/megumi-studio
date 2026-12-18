@@ -1,0 +1,133 @@
+title: 三分钟的电话
+intro: 三个人接入同一通语音电话。每人都能说话，报价和合同只在双方之间发送。
+roles:
+  tang: 英梨梨
+  yan: 外部制作人
+  zhou: 安艺伦也
+actions:
+  decline: 拒绝追加合作
+  accept: 接受正式报价，签下合同
+  think: 再考虑一分钟
+  bid: 递交一份正式报价
+  urge: 追问下一步安排
+  invite: 邀请她试画一页
+  retain: 请她留下来画完合照
+  letGo: 告诉她可以自由决定
+  talk: 问她自己想去哪儿
+  idle: 这一分钟不出声
+metrics:
+  score: 目标
+  reserve: 余量
+  violation: 偏离
+  alert: 预警
+values:
+- 澄清
+- 拒绝
+- 暂缓
+- 试探
+- 合作
+- 承诺
+stage:
+  cover: room.png
+  faces:
+    tang: eriri.png
+    yan: producer.png
+    zhou: tomoya.png
+  reactions:
+    tang:
+      '1': eriri_hurt.png
+    yan:
+      '1': producer_hurt.png
+    zhou:
+      '1': tomoya_hurt.png
+  bios:
+    tang: 原画 · 你不想问伦也有没有看过那张画。你想听他自己说。
+    yan: 外部制作 · 你能给她署名、薪水，和一个不用熬夜的明天。
+    zhou: 制作人 · 想把画和画画的人一起留住。
+  voices:
+    tang:
+    - 你别乱猜，我还没签。
+    - 新的工作，我先不接了。
+    - 再等一下。让我把这页看完。
+    - 你到底是来留我的，还是来催稿的？
+    - 我想画完那张合照。
+    - 我在这里签字。另一份，麻烦你收好。
+    yan:
+    - 我没让她今晚就走。
+    - 接下来的一页，你怎么打算？
+    - 合同先放在这儿。
+    - 先别急着答复。要不要试画一页，再作决定？
+    - 稿费和署名，都写在第一页。
+    - 签过字的那份，归你。
+    zhou:
+    - 我没说要替你决定。
+    - 我不再拦你了。
+    - 再给我一分钟。
+    - 英梨梨，你自己想去哪里？
+    - 英梨梨，最后这张，我还是想和你一起画完。
+    - 我答应你，最后一张画一定留给你。
+  resources:
+    time: 时间
+    attention: 精力
+    slot: 本轮机会
+    promise: 承诺
+  readings:
+    deal: 签约
+    price: 报价
+    stay: 挽留
+  questions: {}
+  feature: false
+  meeting: null
+  invitation: 楼梯间的三分钟 · 接手谈判
+  verdicts:
+  - title: 签了
+    at_least:
+      deal: 1
+    line: 笔帽咔哒一声。楼上还在放那段没有配乐的片尾。
+  - title: 汽水还没喝完
+    line: 英梨梨把笔推了回去。这次，等她自己说。
+  opening:
+    tang: 电话那端的两个人都在等我开口。我把画册翻到空白的那一页。
+    yan: 三个人都在线。我把报价打开，只发到画师的私人邮箱。
+    zhou: 耳机里有翻纸的声音。接通前想好的那句「留下来」，到了嘴边却说不出口。
+  indicators:
+    price:
+      '*': 正式报价 {value} 次
+    deal:
+      '1': 合同已签
+      '0': 合同尚未签字
+  notes:
+    decline: 拒绝新的提议，已经签下的合同仍然有效。
+    accept: 把签字页交给对方。旁人只能看到递交动作。
+    bid: 写下稿费和署名。对方从下一分钟起可以签字。
+    retain: 开口挽留。楼上已有半数进度时，邀请更有分量。
+  locations:
+    1: 通话　第一分钟
+    2: 通话　第二分钟
+    3: 通话　第三分钟
+  exit_line: 计时到了，通话断开。
+  exit_label: 挂断电话，回到工作群
+  routes:
+    paper:
+      title: 签字页
+      missing: 纸张翻动，盖过了说话声。
+      witness: 两人之间传了一份文件。你看不见里面的内容。
+  channels:
+    paper: 递交给制作人
+narrative:
+  background: 三方语音电话，限时三分钟。
+  rounds:
+    1: 接通了。电话的另一头有点回音。
+    2: 耳机里沙沙响，有人把麦克风挪近了一点。
+    3: 只剩最后一分钟了。
+  contrast_card: true
+tuning:
+  controls:
+    vision:
+      label: 消息透明度
+      path: controls.visibility
+      default: 1
+    reach:
+      label: 碰面被发现的概率倍率
+      path: controls.reach
+      default: 1

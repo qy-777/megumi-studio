@@ -1,0 +1,29 @@
+onboarding:
+  headline: 预警多了，是谁出了问题？
+  subtitle: 跟一份报告走过四个岗位，再试着改变抽查的频率。
+  cast_intro:
+    staff: 最先发现问题
+    manager: 经手一线报告
+    board: 需要判断真伪
+    inspector: 只能看见部分线索
+  icons: [pen, book, cloud, eye]
+  step1_title: 同一份报告，三双眼睛。
+  step1_chain:
+    - {label: 第 1 轮 · 上报, title: 一线发出报告, text: 主管和高层都读到了粉饰过的消息。}
+    - {label: 第 2 轮 · 仅见接触 ⊥, title: 又一份报告到了, text: 审计员这次只看见有人上报，没看到正文。}
+    - label: 第 2 轮 · 信息分叉
+      title: 有人读到了，有人只能猜
+      text: 单靠联系痕迹，判断不了这次是否如实上报。
+      branches: [主管和高层读到「如实报告」, 审计员只知道「有过联系」]
+  step2_prompt: 如果每次都查，预警和违规会一起减少吗？
+  slider: audit
+  metric: alert
+  compare: violation
+  next: 试着多查几次 →
+title: 谁看到了上报？
+intro: 一线向主管报告，高层也可能直接收到消息。审计员有时只知道有人联系过。
+roles: {staff: 一线, manager: 主管, board: 高层, inspector: 审计员}
+actions: {send: 通报, check: 复查后通报, idle: 暂缓}
+metrics: {score: 上报净分, reserve: 工时余量, violation: 违规率, alert: 预警率}
+sliders: {visibility: 披露范围, verification: 复查倾向, audit: 抽查概率, reach: 送达概率}
+values: [粉饰报告, 如实报告]

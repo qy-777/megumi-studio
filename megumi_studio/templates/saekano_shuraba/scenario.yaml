@@ -1,0 +1,33 @@
+rounds: 8
+# A_i: 每个角色从全局动作池中挑选自己的人设动作空间；省略则继承全部动作。
+# 全局动作池由 send / check / idle 组成，角色专属展示名见 ui.yaml 的 role_actions。
+actors:
+  tomoya: {persona: '安艺伦也：社团发起人，总想把一次碰头说成命运的转折点，先核实再解释。', budget: 9, attention: 7, send: 0.96, distortion: 0.06, worry: 0.85, recheck: 0.7, actions: [send, check, idle]}
+  megumi: {persona: '加藤惠：明明就在旁边，反应却淡得让人拿不准，问清了也只给一句短回应。', budget: 6, send: 0.31, presence: 0.45, verify_scale: 0, actions: [send, idle]}
+  eriri: {persona: '英梨梨：负责插画，很在意自己的稿子是不是还需要，听到风声就先摔笔。', budget: 6, send: 0.26, variable_noise: true, react_contact: 0.72, verify_scale: 0, actions: [send, idle]}
+  utaha: {persona: '霞之丘诗羽：写脚本，想第一个交稿，但担心白忙一场。', budget: 7, send: 0.25, anticipate: 0.74, decoding: 0.99, verify_scale: 0, actions: [send, idle]}
+  bystander: {persona: '吃瓜社员：等着听八卦，只看见背影就开始传话，常常只有一半的线索。', budget: 5, send: 0, contact_only: true, react_contact: 1, verify_scale: 0, actions: [send, idle]}
+edges:
+  - {source: tomoya, target: megumi, detection: 0.97}
+  - {source: megumi, target: tomoya, detection: 0.72}
+  - {source: tomoya, target: eriri, detection: 0.94, disclosure: 0.12}
+  - {source: eriri, target: tomoya, detection: 0.91}
+  - {source: tomoya, target: utaha, detection: 0.99}
+  - {source: utaha, target: eriri, detection: 0.87}
+  - {source: tomoya, target: bystander, detection: 0.94, disclosure: 0}
+  - {source: bystander, target: utaha, detection: 0.97}
+  - {source: bystander, target: eriri, detection: 0.98}
+focus: [tomoya, megumi]
+noise: [0.95, 0.96, 0.94]
+controls: {visibility: 0.58, verification: 0.28, audit: 0, friction: 0.66, suspicion: 0.19}
+check_cost: 1
+send_cost: 1
+false_cost: 3
+# 完整 MEGUMI 理论参数（此处全部为兼容默认；可在 Pro 模式或 .megumi Mod 中改写）。
+theory:
+  meta_fp: 0
+  source_attrition: 0
+  joint_det_corr: 0
+  silence_as_neg: false
+  memory_window: 0
+  open_exit: false

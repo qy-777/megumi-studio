@@ -1,0 +1,28 @@
+onboarding:
+  headline: 没有回音，就代表被拒绝了吗？
+  subtitle: 在这个互动实验里，跟着一条提议走两轮，再看看公开内容会改变什么。
+  cast_intro:
+    A: 想争取一次机会
+    M: 很少表明态度
+    R: 也在争取机会
+    W: 只看到接触痕迹
+  icons: [pen, cloud, book, popcorn]
+  step1_title: 旁观者看见了联系，却没看见内容。
+  step1_chain:
+    - {label: 第 1 轮 · 提议, title: 发起人主动争取, text: 关键人收到了正面提议。}
+    - {label: 第 1 轮 · 仅见接触 ⊥, title: 旁观者只知道有人联系, text: 他看不见提议的内容，也不知道结果。}
+    - label: 第 2 轮 · 理解分叉
+      title: 双方读到了不同的信号
+      text: 这次，回信在传递中变了意思。
+      branches: [关键人读到「正面提议」, 发起人读到「明确澄清」]
+  step2_prompt: 如果大家都能看到更多内容，最倒霉的一成会好过吗？
+  slider: visibility
+  metric: score
+  next: 试着公开更多内容 →
+title: 回音之前
+intro: 发起人争取认可，关键人很少回应。竞争者和旁观者究竟听见了什么？
+roles: {A: 发起人, M: 关键人, R: 竞争者, W: 旁观者}
+actions: {send: 争取, check: 核实后争取, idle: 等待}
+metrics: {score: 有效沟通净分, reserve: 剩余精力, violation: 失实率, alert: 预警率}
+sliders: {visibility: 内容透明度, verification: 核实倾向, audit: 抽查概率, reach: 接触可见度}
+values: [明确澄清, 正面提议]

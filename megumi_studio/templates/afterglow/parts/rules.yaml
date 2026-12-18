@@ -1,0 +1,889 @@
+runtime:
+  initial_state:
+    progress: 0
+    voice: 0
+    art: 0
+    words: 0
+    offer: 0
+    signed: 0
+    checks: 0
+    rumor: 0
+    promised: 0
+    due: 0
+    missed: 0
+    credit: 0
+    talk: 0
+    posted: 0
+    terms: 0
+    screened: 0
+    clock: 0
+    proofs: 0
+    prints: 0
+    permission: 0
+    sound: 0
+    verified: 0
+    loc_zhou: 0
+    proof_zhou: 0
+    final_zhou: 0
+    loc_ning: 0
+    proof_ning: 0
+    final_ning: 0
+    loc_tang: 1
+    proof_tang: 0
+    final_tang: 0
+    loc_yu: 0
+    proof_yu: 0
+    final_yu: 0
+    loc_yan: 1
+    proof_yan: 0
+    final_yan: 0
+    loc_chen: 0
+    proof_chen: 0
+    final_chen: 0
+    loc_qiao: 0
+    proof_qiao: 0
+    final_qiao: 0
+    loc_bai: 0
+    proof_bai: 0
+    final_bai: 0
+  payoffs:
+    zhou: progress
+    ning: voice
+    tang: art
+    yu: words
+    yan: permission
+    chen: progress
+    qiao: verified
+    bai: sound
+  effects:
+  - actions:
+    - build
+    add:
+      progress: 3
+  - actions:
+    - pledge
+    set_state:
+      promised: 1
+  - actions:
+    - pledge
+    set_state:
+      due: 1
+    delay: 2
+  - actions:
+    - credit
+    set_state:
+      credit: 1
+  - actions:
+    - explain
+    add:
+      talk: 1
+  - actions:
+    - mix
+    add:
+      progress: 1
+  - actions:
+    - ask
+    add:
+      voice: 1
+  - actions:
+    - mute
+    add:
+      voice: -1
+  - actions:
+    - draw
+    add:
+      progress: 1
+      art: 1
+  - actions:
+    - sign
+    set_state:
+      signed: 1
+    at_least:
+      offer: 1
+  - actions:
+    - wait
+    add:
+      art: 1
+  - actions:
+    - write
+    add:
+      progress: 1
+      words: 1
+  - actions:
+    - argue
+    add:
+      words: 1
+    below:
+      credit: 1
+  - actions:
+    - listen
+    add:
+      rumor: -1
+  - actions:
+    - offer
+    set_state:
+      offer: 1
+  - actions:
+    - raisePay
+    set_state:
+      offer: 1
+  - actions:
+    - close
+    set_state:
+      offer: 0
+  - actions:
+    - extend
+    add:
+      progress: 1
+  - actions:
+    - inspect
+    add:
+      checks: 1
+  - actions:
+    - reject
+    add:
+      progress: -1
+  - actions:
+    - clarify
+    add:
+      rumor: -1
+      checks: 1
+  - actions:
+    - relay
+    add:
+      checks: 1
+  - actions:
+    - deliver
+    add:
+      voice: 1
+    at_least:
+      credit: 1
+  - actions:
+    - post
+    add:
+      rumor: 2
+  - actions:
+    - retract
+    add:
+      rumor: -1
+  - actions:
+    - withhold
+    add:
+      checks: 1
+  - add:
+      voice: -3
+      progress: -3
+    set_state:
+      due: 0
+      missed: 1
+    at_least:
+      due: 1
+    below:
+      credit: 1
+  - add:
+      voice: 3
+    set_state:
+      due: 0
+    at_least:
+      due: 1
+      credit: 1
+  - add:
+      progress: -1
+    at_least:
+      signed: 1
+  - actions:
+    - draw
+    add:
+      progress: -1
+    at_least:
+      signed: 1
+  - add:
+      voice: 1
+    at_least:
+      credit: 1
+  - add:
+      progress: -1
+    at_least:
+      rumor: 4
+  - actions:
+    - post
+    set_state:
+      posted: 1
+  - actions:
+    - retract
+    set_state:
+      posted: 0
+  - actions:
+    - raisePay
+    set_state:
+      terms: 1
+  - actions:
+    - close
+    set_state:
+      terms: 0
+  - actions:
+    - screen
+    set_state:
+      screened: 1
+    add:
+      voice: 1
+  - actions:
+    - screen
+    - mix
+    add:
+      progress: 1
+  - add:
+      clock: 1
+  - actions:
+    - sign
+    add:
+      permission: 1
+  - actions:
+    - raisePay
+    add:
+      permission: 1
+  - actions:
+    - withhold
+    add:
+      sound: 1
+  - actions:
+    - retract
+    add:
+      sound: 1
+  - actions:
+    - clarify
+    add:
+      verified: 1
+  - actions:
+    - relay
+    add:
+      verified: 1
+  - actions:
+    - deliver
+    add:
+      verified: 1
+  - actions:
+    - out_zhou
+    set_state:
+      loc_zhou: 1
+  - actions:
+    - back_zhou
+    set_state:
+      loc_zhou: 0
+  - actions:
+    - take_zhou
+    set_state:
+      proof_zhou: 1
+    add:
+      proofs: 1
+      progress: 1
+  - actions:
+    - cut_zhou
+    set_state:
+      final_zhou: 1
+    add:
+      prints: 1
+      progress: 1
+  - actions:
+    - cut_zhou
+    at_least:
+      proof_zhou: 1
+    add:
+      progress: 2
+  - actions:
+    - out_ning
+    set_state:
+      loc_ning: 1
+  - actions:
+    - back_ning
+    set_state:
+      loc_ning: 0
+  - actions:
+    - take_ning
+    set_state:
+      proof_ning: 1
+    add:
+      proofs: 1
+      voice: 1
+  - actions:
+    - cut_ning
+    set_state:
+      final_ning: 1
+    add:
+      prints: 1
+      progress: 1
+      voice: 2
+  - actions:
+    - cut_ning
+    at_least:
+      proof_ning: 1
+    add:
+      progress: 2
+  - actions:
+    - out_tang
+    set_state:
+      loc_tang: 1
+  - actions:
+    - back_tang
+    set_state:
+      loc_tang: 0
+  - actions:
+    - take_tang
+    set_state:
+      proof_tang: 1
+    add:
+      proofs: 1
+      art: 1
+  - actions:
+    - cut_tang
+    set_state:
+      final_tang: 1
+    add:
+      prints: 1
+      progress: 1
+      art: 2
+  - actions:
+    - cut_tang
+    at_least:
+      proof_tang: 1
+    add:
+      progress: 2
+  - actions:
+    - out_yu
+    set_state:
+      loc_yu: 1
+  - actions:
+    - back_yu
+    set_state:
+      loc_yu: 0
+  - actions:
+    - take_yu
+    set_state:
+      proof_yu: 1
+    add:
+      proofs: 1
+      words: 1
+  - actions:
+    - cut_yu
+    set_state:
+      final_yu: 1
+    add:
+      prints: 1
+      progress: 1
+      words: 2
+  - actions:
+    - cut_yu
+    at_least:
+      proof_yu: 1
+    add:
+      progress: 2
+  - actions:
+    - out_yan
+    set_state:
+      loc_yan: 1
+  - actions:
+    - back_yan
+    set_state:
+      loc_yan: 0
+  - actions:
+    - take_yan
+    set_state:
+      proof_yan: 1
+    add:
+      proofs: 1
+      permission: 1
+  - actions:
+    - cut_yan
+    set_state:
+      final_yan: 1
+    add:
+      prints: 1
+      progress: 1
+      permission: 2
+  - actions:
+    - cut_yan
+    at_least:
+      proof_yan: 1
+    add:
+      progress: 2
+  - actions:
+    - out_chen
+    set_state:
+      loc_chen: 1
+  - actions:
+    - back_chen
+    set_state:
+      loc_chen: 0
+  - actions:
+    - take_chen
+    set_state:
+      proof_chen: 1
+    add:
+      proofs: 1
+      progress: 1
+  - actions:
+    - cut_chen
+    set_state:
+      final_chen: 1
+    add:
+      prints: 1
+      progress: 1
+  - actions:
+    - cut_chen
+    at_least:
+      proof_chen: 1
+    add:
+      progress: 2
+  - actions:
+    - out_qiao
+    set_state:
+      loc_qiao: 1
+  - actions:
+    - back_qiao
+    set_state:
+      loc_qiao: 0
+  - actions:
+    - take_qiao
+    set_state:
+      proof_qiao: 1
+    add:
+      proofs: 1
+      verified: 1
+  - actions:
+    - cut_qiao
+    set_state:
+      final_qiao: 1
+    add:
+      prints: 1
+      progress: 1
+      verified: 2
+  - actions:
+    - cut_qiao
+    at_least:
+      proof_qiao: 1
+    add:
+      progress: 2
+  - actions:
+    - out_bai
+    set_state:
+      loc_bai: 1
+  - actions:
+    - back_bai
+    set_state:
+      loc_bai: 0
+  - actions:
+    - take_bai
+    set_state:
+      proof_bai: 1
+    add:
+      proofs: 1
+      sound: 1
+  - actions:
+    - cut_bai
+    set_state:
+      final_bai: 1
+    add:
+      prints: 1
+      progress: 1
+      sound: 2
+  - actions:
+    - cut_bai
+    at_least:
+      proof_bai: 1
+    add:
+      progress: 2
+  renewable:
+  - slot
+  allow_saves: true
+  allow_takeover: true
+  save_slots: 3
+  observation:
+  - resources
+  belief_probe:
+    deal:
+      metric: brier
+      state: signed
+  exports:
+  - progress
+  - signed
+  - terms
+  imports:
+    signed:
+      min: 0
+      max: 1
+  links:
+  - id: stairs
+    at_step: 4
+    target: nightcall
+    enter:
+      progress:
+        from: progress
+      deal:
+        from: signed
+      price:
+        from: terms
+    return:
+      signed:
+        from: deal
+  visible_fields:
+    zhou:
+    - progress
+    - credit
+    - promised
+    - due
+    - missed
+    - talk
+    - screened
+    - loc_zhou
+    - proof_zhou
+    - final_zhou
+    - clock
+    - proofs
+    - prints
+    ning:
+    - progress
+    - credit
+    - loc_ning
+    - proof_ning
+    - final_ning
+    - clock
+    - proofs
+    - prints
+    - voice
+    tang:
+    - progress
+    - credit
+    - signed
+    - terms
+    - loc_tang
+    - proof_tang
+    - final_tang
+    - clock
+    - proofs
+    - prints
+    - art
+    yu:
+    - progress
+    - credit
+    - loc_yu
+    - proof_yu
+    - final_yu
+    - clock
+    - proofs
+    - prints
+    - words
+    yan:
+    - offer
+    - signed
+    - terms
+    - loc_yan
+    - proof_yan
+    - final_yan
+    - clock
+    - proofs
+    - prints
+    - permission
+    chen:
+    - progress
+    - credit
+    - loc_chen
+    - proof_chen
+    - final_chen
+    - clock
+    - proofs
+    - prints
+    qiao:
+    - progress
+    - credit
+    - loc_qiao
+    - proof_qiao
+    - final_qiao
+    - clock
+    - proofs
+    - prints
+    - verified
+    bai:
+    - progress
+    - credit
+    - posted
+    - loc_bai
+    - proof_bai
+    - final_bai
+    - clock
+    - proofs
+    - prints
+    - sound
+  availability:
+    credit:
+      below:
+        credit: 1
+        loc_zhou: 1
+    pledge:
+      below:
+        credit: 1
+        promised: 1
+      remaining: 3
+    sign:
+      at_least:
+        terms: 1
+      below:
+        signed: 1
+    close:
+      at_least:
+        offer: 1
+      below:
+        signed: 1
+    offer:
+      below:
+        offer: 1
+        signed: 1
+      remaining: 4
+    raisePay:
+      below:
+        signed: 1
+        terms: 1
+      at_least:
+        offer: 1
+      remaining: 3
+    deliver:
+      at_least:
+        credit: 1
+      below:
+        loc_qiao: 1
+    post:
+      below:
+        posted: 1
+      remaining: 3
+    retract:
+      at_least:
+        posted: 1
+    explain:
+      below:
+        talk: 1
+      remaining: 2
+    screen:
+      at_least:
+        credit: 1
+      below:
+        screened: 1
+        loc_zhou: 1
+    build:
+      remaining: 2
+      below:
+        loc_zhou: 1
+    write:
+      remaining: 2
+      below:
+        loc_yu: 1
+    extend:
+      remaining: 2
+    reject:
+      remaining: 3
+      below:
+        loc_chen: 1
+    draw:
+      remaining: 2
+    ask:
+      remaining: 2
+    argue:
+      remaining: 2
+    inspect:
+      remaining: 2
+    wait:
+      remaining: 2
+    listen:
+      remaining: 2
+    relay:
+      remaining: 2
+    out_zhou:
+      below:
+        loc_zhou: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_zhou:
+      at_least:
+        loc_zhou: 1
+      remaining: 2
+    take_zhou:
+      at_least:
+        loc_zhou: 1
+        clock: 1
+      below:
+        proof_zhou: 1
+        clock: 6
+    cut_zhou:
+      at_least:
+        clock: 6
+      below:
+        loc_zhou: 1
+        final_zhou: 1
+    mix:
+      below:
+        loc_ning: 1
+    out_ning:
+      below:
+        loc_ning: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_ning:
+      at_least:
+        loc_ning: 1
+      remaining: 2
+    take_ning:
+      at_least:
+        loc_ning: 1
+        clock: 1
+      below:
+        proof_ning: 1
+        clock: 6
+    cut_ning:
+      at_least:
+        clock: 6
+      below:
+        loc_ning: 1
+        final_ning: 1
+    out_tang:
+      below:
+        loc_tang: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_tang:
+      at_least:
+        loc_tang: 1
+        clock: 1
+      remaining: 2
+    take_tang:
+      at_least:
+        loc_tang: 1
+        clock: 1
+      below:
+        proof_tang: 1
+        clock: 6
+    cut_tang:
+      at_least:
+        clock: 6
+      below:
+        loc_tang: 1
+        final_tang: 1
+    out_yu:
+      below:
+        loc_yu: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_yu:
+      at_least:
+        loc_yu: 1
+      remaining: 2
+    take_yu:
+      at_least:
+        loc_yu: 1
+        clock: 1
+      below:
+        proof_yu: 1
+        clock: 6
+    cut_yu:
+      at_least:
+        clock: 6
+      below:
+        loc_yu: 1
+        final_yu: 1
+    out_yan:
+      below:
+        loc_yan: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_yan:
+      at_least:
+        loc_yan: 1
+        clock: 1
+      remaining: 2
+    take_yan:
+      at_least:
+        loc_yan: 1
+        clock: 1
+      below:
+        proof_yan: 1
+        clock: 6
+    cut_yan:
+      at_least:
+        clock: 6
+      below:
+        loc_yan: 1
+        final_yan: 1
+    out_chen:
+      below:
+        loc_chen: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_chen:
+      at_least:
+        loc_chen: 1
+      remaining: 2
+    take_chen:
+      at_least:
+        loc_chen: 1
+        clock: 1
+      below:
+        proof_chen: 1
+        clock: 6
+    cut_chen:
+      at_least:
+        clock: 6
+      below:
+        loc_chen: 1
+        final_chen: 1
+    out_qiao:
+      below:
+        loc_qiao: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_qiao:
+      at_least:
+        loc_qiao: 1
+      remaining: 2
+    take_qiao:
+      at_least:
+        loc_qiao: 1
+        clock: 1
+      below:
+        proof_qiao: 1
+        clock: 6
+    cut_qiao:
+      at_least:
+        clock: 6
+      below:
+        loc_qiao: 1
+        final_qiao: 1
+    withhold:
+      below:
+        loc_bai: 1
+    out_bai:
+      below:
+        loc_bai: 1
+      remaining: 4
+      at_least:
+        clock: 1
+    back_bai:
+      at_least:
+        loc_bai: 1
+      remaining: 2
+    take_bai:
+      at_least:
+        loc_bai: 1
+        clock: 1
+      below:
+        proof_bai: 1
+        clock: 6
+    cut_bai:
+      at_least:
+        clock: 6
+      below:
+        loc_bai: 1
+        final_bai: 1

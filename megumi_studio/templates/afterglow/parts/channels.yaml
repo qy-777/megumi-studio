@@ -1,0 +1,606 @@
+edges:
+- source: zhou
+  target: ning
+  detection: 0.93
+  disclosure: 0.9
+- source: zhou
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: zhou
+  target: yu
+  detection: 0.99
+  disclosure: 0.9
+- source: zhou
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: zhou
+  target: chen
+  detection: 0.93
+  disclosure: 0.9
+- source: zhou
+  target: qiao
+  detection: 0.93
+  disclosure: 0.9
+- source: zhou
+  target: bai
+  detection: 0.93
+  disclosure: 0.25
+- source: ning
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: ning
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: ning
+  target: yu
+  detection: 0.99
+  disclosure: 0.9
+- source: ning
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: ning
+  target: chen
+  detection: 0.93
+  disclosure: 0.9
+- source: ning
+  target: qiao
+  detection: 0.93
+  disclosure: 0.9
+- source: ning
+  target: bai
+  detection: 0.93
+  disclosure: 0.25
+- source: tang
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: tang
+  target: ning
+  detection: 0.93
+  disclosure: 0.9
+- source: tang
+  target: yu
+  detection: 0.99
+  disclosure: 0.9
+- source: tang
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: tang
+  target: chen
+  detection: 0.93
+  disclosure: 0.9
+- source: tang
+  target: qiao
+  detection: 0.93
+  disclosure: 0.9
+- source: tang
+  target: bai
+  detection: 0.93
+  disclosure: 0.25
+- source: yu
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: yu
+  target: ning
+  detection: 0.93
+  disclosure: 0.9
+- source: yu
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: yu
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: yu
+  target: chen
+  detection: 0.93
+  disclosure: 0.9
+- source: yu
+  target: qiao
+  detection: 0.93
+  disclosure: 0.9
+- source: yu
+  target: bai
+  detection: 0.93
+  disclosure: 0.25
+- source: yan
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: yan
+  target: ning
+  detection: 0.93
+  disclosure: 0.9
+- source: yan
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: yan
+  target: yu
+  detection: 0.99
+  disclosure: 0.9
+- source: yan
+  target: chen
+  detection: 0.93
+  disclosure: 0.9
+- source: yan
+  target: qiao
+  detection: 0.93
+  disclosure: 0.9
+- source: yan
+  target: bai
+  detection: 0.93
+  disclosure: 0.25
+- source: chen
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: chen
+  target: ning
+  detection: 0.93
+  disclosure: 0.9
+- source: chen
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: chen
+  target: yu
+  detection: 0.99
+  disclosure: 0.9
+- source: chen
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: chen
+  target: qiao
+  detection: 0.93
+  disclosure: 0.9
+- source: chen
+  target: bai
+  detection: 0.93
+  disclosure: 0.25
+- source: qiao
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: qiao
+  target: ning
+  detection: 0.93
+  disclosure: 0.9
+- source: qiao
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: qiao
+  target: yu
+  detection: 0.99
+  disclosure: 0.9
+- source: qiao
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: qiao
+  target: chen
+  detection: 0.93
+  disclosure: 0.9
+- source: qiao
+  target: bai
+  detection: 0.93
+  disclosure: 0.25
+- source: bai
+  target: zhou
+  detection: 0.93
+  disclosure: 0.9
+- source: bai
+  target: ning
+  detection: 0.93
+  disclosure: 0.9
+- source: bai
+  target: tang
+  detection: 0.93
+  disclosure: 0.9
+- source: bai
+  target: yu
+  detection: 0.99
+  disclosure: 0.9
+- source: bai
+  target: yan
+  detection: 0.93
+  disclosure: 0.9
+- source: bai
+  target: chen
+  detection: 0.93
+  disclosure: 0.9
+- source: bai
+  target: qiao
+  detection: 0.93
+  disclosure: 0.9
+runtime:
+  groups:
+    pair:
+    - zhou
+    - ning
+    design:
+    - tang
+    - yu
+    - zhou
+    - ning
+    club:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - chen
+    - qiao
+    - bai
+    meeting:
+    - yan
+    - tang
+    reply:
+    - yan
+    - tang
+    ask:
+    - zhou
+    - ning
+    meeting2:
+    - yan
+    - tang
+    screening:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - yan
+    - chen
+    - qiao
+    - bai
+    sketch:
+    - zhou
+    - tang
+    headphones:
+    - zhou
+    - ning
+    path_out_zhou:
+    - zhou
+    path_back_zhou:
+    - zhou
+    local_zhou:
+    - zhou
+    path_out_ning:
+    - ning
+    path_back_ning:
+    - ning
+    local_ning:
+    - ning
+    path_out_tang:
+    - tang
+    path_back_tang:
+    - tang
+    local_tang:
+    - tang
+    path_out_yu:
+    - yu
+    path_back_yu:
+    - yu
+    local_yu:
+    - yu
+    path_out_yan:
+    - yan
+    path_back_yan:
+    - yan
+    local_yan:
+    - yan
+    path_out_chen:
+    - chen
+    path_back_chen:
+    - chen
+    local_chen:
+    - chen
+    path_out_qiao:
+    - qiao
+    path_back_qiao:
+    - qiao
+    local_qiao:
+    - qiao
+    path_out_bai:
+    - bai
+    path_back_bai:
+    - bai
+    local_bai:
+    - bai
+  channels:
+    build:
+    - club
+    pledge:
+    - pair
+    credit:
+    - club
+    explain:
+    - sketch
+    mix:
+    - screening
+    ask:
+    - ask
+    mute:
+    - club
+    draw:
+    - design
+    sign:
+    - reply
+    wait:
+    - screening
+    write:
+    - design
+    argue:
+    - screening
+    listen:
+    - club
+    offer:
+    - meeting
+    raisePay:
+    - meeting2
+    close:
+    - screening
+    extend:
+    - club
+    inspect:
+    - screening
+    reject:
+    - club
+    clarify:
+    - screening
+    relay:
+    - club
+    deliver:
+    - club
+    post:
+    - screening
+    retract:
+    - screening
+    withhold:
+    - club
+    screen:
+    - headphones
+    out_zhou:
+    - path_out_zhou
+    back_zhou:
+    - path_back_zhou
+    take_zhou:
+    - local_zhou
+    cut_zhou:
+    - local_zhou
+    out_ning:
+    - path_out_ning
+    back_ning:
+    - path_back_ning
+    take_ning:
+    - local_ning
+    cut_ning:
+    - local_ning
+    out_tang:
+    - path_out_tang
+    back_tang:
+    - path_back_tang
+    take_tang:
+    - local_tang
+    cut_tang:
+    - local_tang
+    out_yu:
+    - path_out_yu
+    back_yu:
+    - path_back_yu
+    take_yu:
+    - local_yu
+    cut_yu:
+    - local_yu
+    out_yan:
+    - path_out_yan
+    back_yan:
+    - path_back_yan
+    take_yan:
+    - local_yan
+    cut_yan:
+    - local_yan
+    out_chen:
+    - path_out_chen
+    back_chen:
+    - path_back_chen
+    take_chen:
+    - local_chen
+    cut_chen:
+    - local_chen
+    out_qiao:
+    - path_out_qiao
+    back_qiao:
+    - path_back_qiao
+    take_qiao:
+    - local_qiao
+    cut_qiao:
+    - local_qiao
+    out_bai:
+    - path_out_bai
+    back_bai:
+    - path_back_bai
+    take_bai:
+    - local_bai
+    cut_bai:
+    - local_bai
+  contact_traces:
+    offer:
+    - bai
+    - zhou
+    - qiao
+    sign:
+    - bai
+    - yu
+    out_zhou:
+    - ning
+    - tang
+    - yu
+    - yan
+    - chen
+    - qiao
+    - bai
+    back_zhou:
+    - ning
+    - tang
+    - yu
+    - yan
+    - chen
+    - qiao
+    - bai
+    out_ning:
+    - zhou
+    - tang
+    - yu
+    - yan
+    - chen
+    - qiao
+    - bai
+    back_ning:
+    - zhou
+    - tang
+    - yu
+    - yan
+    - chen
+    - qiao
+    - bai
+    out_tang:
+    - zhou
+    - ning
+    - yu
+    - yan
+    - chen
+    - qiao
+    - bai
+    back_tang:
+    - zhou
+    - ning
+    - yu
+    - yan
+    - chen
+    - qiao
+    - bai
+    out_yu:
+    - zhou
+    - ning
+    - tang
+    - yan
+    - chen
+    - qiao
+    - bai
+    back_yu:
+    - zhou
+    - ning
+    - tang
+    - yan
+    - chen
+    - qiao
+    - bai
+    out_yan:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - chen
+    - qiao
+    - bai
+    back_yan:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - chen
+    - qiao
+    - bai
+    out_chen:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - yan
+    - qiao
+    - bai
+    back_chen:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - yan
+    - qiao
+    - bai
+    out_qiao:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - yan
+    - chen
+    - bai
+    back_qiao:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - yan
+    - chen
+    - bai
+    out_bai:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - yan
+    - chen
+    - qiao
+    back_bai:
+    - zhou
+    - ning
+    - tang
+    - yu
+    - yan
+    - chen
+    - qiao
+  observed_routes:
+    pair: direct
+    ask: direct
+    meeting: hall
+    meeting2: hall
+    reply: hall
+    design: art
+    club: club
+    screening: all
+    sketch: direct
+    headphones: listen
+    path_out_zhou: door
+    path_back_zhou: door
+    local_zhou: desk
+    path_out_ning: door
+    path_back_ning: door
+    local_ning: desk
+    path_out_tang: door
+    path_back_tang: door
+    local_tang: desk
+    path_out_yu: door
+    path_back_yu: door
+    local_yu: desk
+    path_out_yan: door
+    path_back_yan: door
+    local_yan: desk
+    path_out_chen: door
+    path_back_chen: door
+    local_chen: desk
+    path_out_qiao: door
+    path_back_qiao: door
+    local_qiao: desk
+    path_out_bai: door
+    path_back_bai: door
+    local_bai: desk

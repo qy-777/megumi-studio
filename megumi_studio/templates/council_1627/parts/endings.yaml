@@ -1,0 +1,89 @@
+stage:
+  readings:
+    awe: 皇权威信
+    unrest: 民怨
+    bandits: 流寇规模
+    defense: 边防
+    silver: 库银净额
+    doubt: 朝堂猜忌
+    party: 党争烈度
+    arrears: 边饷缺口
+    siege: 边患
+    credit: 内廷公信
+    order: 内阁威望
+    standing: 言路声誉
+    peace: 县治
+    grain: 私仓余粮
+    pressure: 灾势
+    arrested: 主帅遭清算
+    mutiny: 边镇哗变
+    plunder: 流寇成军
+    wire: 旧网潜伏
+    jam: 驿递失序
+    truce: 曾试和
+    charges: 参劾压力
+    miscarriage: 未试和而被清算
+    hunger: 灾荒
+    levy: 催饷令
+    amnesty: 蠲免令
+    audit: 在案核查
+    dispatch: 呈递卷数
+    casefile: 御前疑案
+    debt: 积压折数
+    mandate: 清洗令
+    stay: 留用令
+    settled: 已处置旧网
+    loss: 基层亏空
+    reinstate: 召对具保
+    referral: 召对移审
+    review: 提审诏
+    breach: 边防失守
+    clock: 已过季数
+    urgent: 急件待呈
+    warrant: 勘合在匣
+    authorized: 勘合到部
+    inquiry: 索单在案
+    handover: 交接核验
+    trial: 提审到期
+    shortfall: 核对脚费
+    inquest: 冒功复核
+    expose: 查阅旧网
+    flight: 查验逃户
+    hearing_due: 召对回查
+  verdicts:
+  - title: 押错了人
+    at_least:
+      miscarriage: 1
+    line: 案卷上写着擅款。核对全局，关宁在清算前从未发出试和的密札。
+  - title: 两道城门
+    at_least:
+      breach: 1
+      plunder: 1
+    line: 北门催援，南门关市。一个印信，已经保不住两处。
+  - title: 边帅下狱
+    at_least:
+      arrested: 1
+    line: 会审时弹章与猜忌齐至。前线少了一位主帅，军中的旧欠仍在。
+  - title: 营门反锁
+    at_least:
+      mutiny: 1
+    line: 外有烽火，内有欠饷。军中的第一道栅门从里面落了锁。
+  - title: 逃户成军
+    at_least:
+      plunder: 1
+    line: 流民聚成了队伍。现在送到县衙的，已经是请兵的文书。
+  - title: 烽火入关
+    at_least:
+      breach: 1
+    line: 边防曾经跌过警线。即便后来重新筑城，驿站仍留着那封急报。
+  - title: 夹在原卷里的副本
+    at_least:
+      audit: 1
+      defense: 5
+      awe: 5
+    line: 御前案卷里多了一份核验记录。边防还在，印也还在。
+  - title: 十二季以后
+    at_least: {}
+    line: 末页没有替你断案。把发过的朱批、到过的银车和亲眼读过的信逐一对照。
+  questions:
+    peace_offer: 据所见，关宁是否曾经试和？

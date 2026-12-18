@@ -1,0 +1,604 @@
+edges:
+- source: chongzhen
+  target: silijian
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: chongzhen
+  target: cabinet
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: chongzhen
+  target: donglin
+  detection: 1
+  disclosure: 0.88
+- source: silijian
+  target: chongzhen
+  detection: 0.93
+  disclosure: 0.88
+- source: silijian
+  target: hubu
+  detection: 0.93
+  disclosure: 0.88
+- source: silijian
+  target: cabinet
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: silijian
+  target: donglin
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: cabinet
+  target: hubu
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: cabinet
+  target: silijian
+  detection: 1
+  disclosure: 0.88
+- source: cabinet
+  target: chongzhen
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: cabinet
+  target: donglin
+  detection: 0.93
+  disclosure: 0.88
+- source: hubu
+  target: guanning
+  detection: 0.93
+  disclosure: 0.88
+- source: hubu
+  target: silijian
+  detection: 1
+  disclosure: 0.88
+- source: hubu
+  target: county
+  detection: 0.93
+  disclosure: 0.88
+- source: guanning
+  target: silijian
+  detection: 0.93
+  disclosure: 0.88
+- source: guanning
+  target: hubu
+  detection: 0.93
+  disclosure: 0.88
+- source: guanning
+  target: cabinet
+  detection: 0.93
+  disclosure: 0.88
+- source: guanning
+  target: donglin
+  detection: 1
+  disclosure: 0.88
+- source: donglin
+  target: silijian
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: donglin
+  target: cabinet
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: donglin
+  target: gentry
+  detection: 0.93
+  disclosure: 0.88
+- source: county
+  target: gentry
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: county
+  target: hubu
+  detection: 0.93
+  disclosure: 0.88
+- source: county
+  target: silijian
+  detection: 0.93
+  disclosure: 0.88
+- source: gentry
+  target: county
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: gentry
+  target: donglin
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: heaven
+  target: county
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: heaven
+  target: gentry
+  detection: 0.93
+  disclosure: 0.88
+- source: heaven
+  target: silijian
+  detection: 0.93
+  disclosure: 0.88
+- source: heaven
+  target: hubu
+  detection: 0.93
+  disclosure: 0.88
+- source: heaven
+  target: guanning
+  detection: 1
+  disclosure: 1
+  noise:
+  - 1
+  - 1
+  - 1
+- source: heaven
+  target: cabinet
+  detection: 0.93
+  disclosure: 0.88
+- source: cabinet
+  target: guanning
+  detection: 0.93
+  disclosure: 0.88
+runtime:
+  channels:
+    relief:
+    - g_relief
+    fund:
+    - g_fund
+    levy_order:
+    - g_levy_order
+    purge:
+    - g_purge
+    retain:
+    - g_retain
+    audit_order:
+    - g_audit_order
+    summon:
+    - g_summon
+    to_grand:
+    - g_to_grand
+    to_palace:
+    - g_to_palace
+    present:
+    - g_present
+    hold:
+    - g_hold
+    polish:
+    - g_polish
+    pass_order:
+    - g_pass_order
+    tip:
+    - g_tip
+    sweep:
+    - g_sweep
+    staff:
+    - g_staff
+    incognito:
+    - g_incognito
+    back_duty:
+    - g_back_duty
+    draft:
+    - g_draft
+    mediate:
+    - g_mediate
+    join:
+    - g_join
+    remit:
+    - g_remit
+    tax:
+    - g_tax
+    plead:
+    - g_plead
+    request:
+    - g_request
+    fight:
+    - g_fight
+    parley:
+    - g_parley
+    bond:
+    - g_bond
+    accuse:
+    - g_accuse
+    impeach:
+    - g_impeach
+    verify:
+    - g_verify
+    leak:
+    - g_leak
+    to_tea:
+    - g_to_tea
+    to_office:
+    - g_to_office
+    skim:
+    - g_skim
+    false_report:
+    - g_false_report
+    trophy:
+    - g_trophy
+    feed:
+    - g_feed
+    truth:
+    - g_truth
+    store:
+    - g_store
+    gift:
+    - g_gift
+    shift:
+    - g_shift
+    collude:
+    - g_collude
+    drought:
+    - g_drought
+    plague:
+    - g_plague
+    uprise:
+    - g_uprise
+    raid:
+    - g_raid
+    hex_chongzhen:
+    - sky_only
+    hex_silijian:
+    - sky_only
+    hex_cabinet:
+    - sky_only
+    hex_hubu:
+    - sky_only
+    hex_guanning:
+    - sky_only
+    hex_donglin:
+    - sky_only
+    hex_county:
+    - sky_only
+    hex_gentry:
+    - sky_only
+    demand:
+    - g_demand
+    abridge:
+    - g_abridge
+    endorse:
+    - g_endorse
+    advance_pay:
+    - g_advance_pay
+    vague:
+    - g_vague
+    defend:
+    - g_defend
+    unsigned:
+    - g_unsigned
+    voucher:
+    - g_voucher
+  observed_routes:
+    g_relief: royal
+    g_fund: royal
+    g_levy_order: royal
+    g_purge: royal
+    g_retain: royal
+    g_audit_order: court
+    g_summon: royal
+    g_to_grand: gate
+    g_to_palace: gate
+    g_present: packet
+    g_hold: packet
+    g_polish: packet
+    g_pass_order: dispatch
+    g_tip: secret
+    g_sweep: court
+    g_staff: court
+    g_incognito: gate
+    g_back_duty: gate
+    g_draft: court
+    g_mediate: court
+    g_join: court
+    g_remit: dispatch
+    g_tax: dispatch
+    g_plead: packet
+    g_request: dispatch
+    g_fight: dispatch
+    g_parley: secret
+    g_bond: secret
+    g_accuse: court
+    g_impeach: court
+    g_verify: secret
+    g_leak: secret
+    g_to_tea: gate
+    g_to_office: gate
+    g_skim: local
+    g_false_report: dispatch
+    g_trophy: dispatch
+    g_feed: local
+    g_truth: dispatch
+    g_store: local
+    g_gift: local
+    g_shift: local
+    g_collude: secret
+    g_drought: omen
+    g_plague: omen
+    g_uprise: omen
+    g_raid: omen
+    sky_only: work
+    g_demand: royal
+    g_abridge: packet
+    g_endorse: packet
+    g_advance_pay: dispatch
+    g_vague: dispatch
+    g_defend: dispatch
+    g_unsigned: dispatch
+    g_voucher: packet
+  groups:
+    g_relief:
+    - chongzhen
+    - silijian
+    g_fund:
+    - chongzhen
+    - silijian
+    g_levy_order:
+    - chongzhen
+    - silijian
+    g_purge:
+    - chongzhen
+    - silijian
+    g_retain:
+    - chongzhen
+    - silijian
+    g_audit_order:
+    - chongzhen
+    - cabinet
+    - silijian
+    g_summon:
+    - chongzhen
+    - silijian
+    g_to_grand:
+    - chongzhen
+    - cabinet
+    g_to_palace:
+    - chongzhen
+    - cabinet
+    g_present:
+    - silijian
+    - chongzhen
+    g_hold:
+    - silijian
+    - chongzhen
+    g_polish:
+    - silijian
+    - chongzhen
+    g_pass_order:
+    - silijian
+    - hubu
+    - cabinet
+    g_tip:
+    - silijian
+    - donglin
+    g_sweep:
+    - silijian
+    - cabinet
+    - donglin
+    g_staff:
+    - silijian
+    - cabinet
+    g_incognito:
+    - silijian
+    - donglin
+    g_back_duty:
+    - silijian
+    - donglin
+    g_draft:
+    - cabinet
+    - hubu
+    - silijian
+    g_mediate:
+    - cabinet
+    - chongzhen
+    - silijian
+    g_join:
+    - cabinet
+    - silijian
+    - donglin
+    - chongzhen
+    - guanning
+    g_remit:
+    - hubu
+    - guanning
+    - silijian
+    g_tax:
+    - hubu
+    - county
+    - silijian
+    g_plead:
+    - hubu
+    - silijian
+    g_request:
+    - guanning
+    - silijian
+    - hubu
+    g_fight:
+    - guanning
+    - silijian
+    - cabinet
+    g_parley:
+    - guanning
+    - cabinet
+    g_bond:
+    - guanning
+    - cabinet
+    g_accuse:
+    - donglin
+    - silijian
+    - cabinet
+    g_impeach:
+    - donglin
+    - silijian
+    - cabinet
+    g_verify:
+    - donglin
+    - cabinet
+    g_leak:
+    - donglin
+    - gentry
+    g_to_tea:
+    - donglin
+    - silijian
+    g_to_office:
+    - donglin
+    - silijian
+    g_skim:
+    - county
+    - gentry
+    - hubu
+    g_false_report:
+    - county
+    - hubu
+    g_trophy:
+    - county
+    - silijian
+    - hubu
+    g_feed:
+    - county
+    - gentry
+    - hubu
+    g_truth:
+    - county
+    - hubu
+    - silijian
+    g_store:
+    - gentry
+    - county
+    g_gift:
+    - gentry
+    - county
+    g_shift:
+    - gentry
+    - county
+    g_collude:
+    - gentry
+    - donglin
+    g_drought:
+    - heaven
+    - county
+    - gentry
+    g_plague:
+    - heaven
+    - county
+    - silijian
+    g_uprise:
+    - heaven
+    - county
+    - hubu
+    g_raid:
+    - heaven
+    - guanning
+    - cabinet
+    sky_only:
+    - heaven
+    g_demand:
+    - chongzhen
+    - silijian
+    g_abridge:
+    - silijian
+    - chongzhen
+    g_endorse:
+    - cabinet
+    - chongzhen
+    - silijian
+    g_advance_pay:
+    - hubu
+    - guanning
+    - silijian
+    g_vague:
+    - guanning
+    - silijian
+    - hubu
+    g_defend:
+    - guanning
+    - silijian
+    - cabinet
+    g_unsigned:
+    - county
+    - hubu
+    - silijian
+    g_voucher:
+    - hubu
+    - silijian
+  contact_traces:
+    to_grand:
+    - donglin
+    to_palace:
+    - donglin
+    tip:
+    - cabinet
+    incognito:
+    - cabinet
+    back_duty:
+    - cabinet
+    parley:
+    - donglin
+    bond:
+    - donglin
+    leak:
+    - silijian
+    to_tea:
+    - cabinet
+    to_office:
+    - cabinet
+    collude:
+    - county
+theory:
+  noise_prior:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0.25
+  - 0.25
+  - 0.25
+  - 0.25
+  - 0

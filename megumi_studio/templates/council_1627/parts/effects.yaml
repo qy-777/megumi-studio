@@ -1,0 +1,591 @@
+runtime:
+  effects:
+  - actions:
+    - to_grand
+    set_state:
+      loc_chongzhen: 1
+  - actions:
+    - to_palace
+    set_state:
+      loc_chongzhen: 0
+  - actions:
+    - incognito
+    set_state:
+      loc_silijian: 3
+  - actions:
+    - back_duty
+    set_state:
+      loc_silijian: 0
+  - actions:
+    - to_tea
+    set_state:
+      loc_donglin: 3
+  - actions:
+    - to_office
+    set_state:
+      loc_donglin: 1
+  - add:
+      clock: 1
+    set_state:
+      slip_chongzhen: 0
+      slip_silijian: 0
+      slip_cabinet: 0
+      slip_hubu: 0
+      slip_guanning: 0
+      slip_donglin: 0
+      slip_county: 0
+      slip_gentry: 0
+  - actions:
+    - relief
+    add:
+      awe: 1
+    set_state:
+      amnesty: 1
+      levy: 0
+  - actions:
+    - levy_order
+    add:
+      awe: 1
+    set_state:
+      amnesty: 0
+      levy: 1
+  - actions:
+    - purge
+    add:
+      awe: 2
+      party: 2
+    set_state:
+      mandate: 1
+      stay: 0
+  - actions:
+    - purge
+    set_state:
+      handover: 1
+    delay: 1
+  - add:
+      debt: 2
+      credit: -2
+      order: -1
+    set_state:
+      handover: 0
+      jam: 1
+    at_least:
+      handover: 1
+  - actions:
+    - retain
+    add:
+      credit: 1
+      debt: -1
+    set_state:
+      stay: 1
+      mandate: 0
+  - actions:
+    - retain
+    set_state:
+      expose: 1
+    delay: 2
+  - add:
+      credit: -3
+      party: 2
+      doubt: 2
+      awe: -2
+    at_least:
+      expose: 1
+      wire: 1
+    below:
+      audit: 1
+  - set_state:
+      expose: 0
+    at_least:
+      expose: 1
+  - actions:
+    - audit_order
+    add:
+      doubt: -2
+      awe: 1
+    set_state:
+      audit: 1
+  - actions:
+    - summon
+    add:
+      awe: 1
+    set_state:
+      review: 1
+  - actions:
+    - summon
+    set_state:
+      trial: 1
+    delay: 2
+  - actions:
+    - present
+    add:
+      dispatch: 1
+      debt: -1
+    set_state:
+      urgent: 0
+  - actions:
+    - hold
+    add:
+      debt: 1
+      arrears: 1
+      credit: 1
+  - actions:
+    - polish
+    add:
+      dispatch: 1
+      doubt: 2
+      credit: 1
+    set_state:
+      casefile: 1
+  - actions:
+    - tip
+    add:
+      charges: 1
+      party: 2
+  - actions:
+    - sweep
+    add:
+      debt: 1
+      credit: 1
+    set_state:
+      wire: 0
+      settled: 1
+  - actions:
+    - staff
+    add:
+      debt: -2
+      credit: 1
+    set_state:
+      settled: 1
+  - actions:
+    - draft
+    add:
+      order: 1
+    set_state:
+      warrant: 1
+  - actions:
+    - mediate
+    add:
+      party: -2
+      doubt: -1
+      order: -1
+    set_state:
+      jam: 0
+  - actions:
+    - join
+    add:
+      order: 1
+      charges: 1
+      party: 1
+    set_state:
+      casefile: 1
+  - actions:
+    - remit
+    add:
+      silver: -2
+      arrears: -2
+      defense: 2
+    set_state:
+      authorized: 0
+  - actions:
+    - tax
+    add:
+      silver: 2
+      unrest: 1
+  - actions:
+    - tax
+    add:
+      silver: 1
+      unrest: 1
+    at_least:
+      levy: 1
+  - actions:
+    - plead
+    add:
+      arrears: 1
+    set_state:
+      urgent: 1
+  - actions:
+    - request
+    set_state:
+      urgent: 1
+  - actions:
+    - fight
+    add:
+      defense: 2
+      siege: -1
+    below:
+      arrears: 4
+  - actions:
+    - fight
+    add:
+      defense: -2
+      doubt: 1
+    at_least:
+      arrears: 4
+  - actions:
+    - parley
+    add:
+      siege: -2
+      defense: 1
+    set_state:
+      truce: 1
+  - actions:
+    - bond
+    add:
+      doubt: -1
+  - actions:
+    - accuse
+    add:
+      charges: 2
+      doubt: 1
+      standing: 2
+      party: 1
+  - actions:
+    - impeach
+    add:
+      party: 1
+      standing: 1
+  - actions:
+    - verify
+    add:
+      charges: -2
+      standing: 1
+    set_state:
+      audit: 1
+  - actions:
+    - leak
+    add:
+      party: 2
+      unrest: 1
+      standing: 1
+  - actions:
+    - skim
+    add:
+      loss: 2
+      peace: 1
+      unrest: 1
+  - actions:
+    - skim
+    add:
+      unrest: 2
+    at_least:
+      amnesty: 1
+  - actions:
+    - skim
+    add:
+      unrest: 1
+      silver: 1
+    at_least:
+      levy: 1
+  - actions:
+    - skim
+    set_state:
+      shortfall: 1
+    delay: 2
+  - actions:
+    - false_report
+    add:
+      peace: 1
+      unrest: 1
+  - actions:
+    - trophy
+    add:
+      peace: 2
+      loss: 2
+      unrest: 2
+  - actions:
+    - trophy
+    set_state:
+      inquest: 1
+    delay: 2
+  - actions:
+    - feed
+    add:
+      peace: 1
+      hunger: -2
+      loss: -2
+      unrest: -2
+  - actions:
+    - truth
+    add:
+      peace: -1
+      standing: 1
+    set_state:
+      urgent: 1
+  - actions:
+    - store
+    add:
+      grain: 2
+      hunger: 1
+  - actions:
+    - gift
+    add:
+      grain: -2
+      hunger: -2
+      unrest: -2
+  - actions:
+    - shift
+    add:
+      grain: 1
+      unrest: 1
+  - actions:
+    - collude
+    add:
+      party: 1
+      grain: 1
+  - actions:
+    - drought
+    add:
+      pressure: 2
+      hunger: 3
+      unrest: 2
+  - actions:
+    - drought
+    set_state:
+      flight: 1
+    delay: 2
+  - actions:
+    - plague
+    add:
+      pressure: 1
+      unrest: 2
+      debt: 1
+  - actions:
+    - uprise
+    add:
+      pressure: 1
+      bandits: 1
+  - actions:
+    - raid
+    add:
+      pressure: 1
+      siege: 1
+      defense: -2
+      arrears: 1
+  - add:
+      peace: -3
+      unrest: 2
+      bandits: 1
+    at_least:
+      shortfall: 1
+      loss: 2
+  - set_state:
+      shortfall: 0
+    at_least:
+      shortfall: 1
+  - add:
+      peace: -4
+      awe: -2
+      bandits: 2
+    at_least:
+      inquest: 1
+      loss: 2
+  - set_state:
+      inquest: 0
+    at_least:
+      inquest: 1
+  - add:
+      bandits: 2
+      peace: -2
+    at_least:
+      flight: 1
+      hunger: 2
+  - set_state:
+      flight: 0
+    at_least:
+      flight: 1
+  - add:
+      order: -1
+      doubt: 1
+    at_least:
+      party: 5
+  - add:
+      awe: -1
+      arrears: 1
+    at_least:
+      debt: 4
+  - add:
+      bandits: 1
+      peace: -1
+    at_least:
+      unrest: 7
+  - add:
+      awe: -3
+      defense: -2
+    set_state:
+      plunder: 1
+    at_least:
+      bandits: 5
+    below:
+      plunder: 1
+  - add:
+      awe: -2
+      defense: -3
+    set_state:
+      mutiny: 1
+    at_least:
+      arrears: 5
+      siege: 1
+    below:
+      mutiny: 1
+  - add:
+      awe: -4
+    set_state:
+      breach: 1
+    at_least:
+      siege: 1
+    below:
+      defense: 2
+      breach: 1
+  - add:
+      defense: -4
+      awe: -2
+      standing: 1
+    set_state:
+      arrested: 1
+    at_least:
+      trial: 1
+      charges: 2
+      doubt: 3
+    below:
+      arrested: 1
+      audit: 1
+  - add:
+      standing: -4
+    set_state:
+      miscarriage: 1
+    at_least:
+      trial: 1
+      charges: 2
+      doubt: 3
+    below:
+      arrested: 1
+      audit: 1
+      truce: 1
+  - set_state:
+      trial: 0
+    at_least:
+      trial: 1
+  - set_state:
+      hearing_due: 1
+    at_least:
+      referral: 1
+    delay: 1
+  - add:
+      doubt: 1
+    set_state:
+      referral: 0
+      casefile: 1
+    at_least:
+      referral: 1
+  - add:
+      charges: 1
+      party: 1
+    set_state:
+      hearing_due: 0
+    at_least:
+      hearing_due: 1
+  - add:
+      doubt: -2
+      defense: 1
+    set_state:
+      reinstate: 0
+      audit: 1
+      jam: 0
+    at_least:
+      reinstate: 1
+  - actions:
+    - pass_order
+    add:
+      credit: 1
+    set_state:
+      authorized: 1
+      warrant: 0
+    below:
+      jam: 1
+      handover: 1
+  - actions:
+    - fund
+    add:
+      awe: 1
+    set_state:
+      warrant: 1
+  - actions:
+    - hex_chongzhen
+    set_state:
+      slip_chongzhen: 1
+  - actions:
+    - hex_silijian
+    set_state:
+      slip_silijian: 1
+  - actions:
+    - hex_cabinet
+    set_state:
+      slip_cabinet: 1
+  - actions:
+    - hex_hubu
+    set_state:
+      slip_hubu: 1
+  - actions:
+    - hex_guanning
+    set_state:
+      slip_guanning: 1
+  - actions:
+    - hex_donglin
+    set_state:
+      slip_donglin: 1
+  - actions:
+    - hex_county
+    set_state:
+      slip_county: 1
+  - actions:
+    - hex_gentry
+    set_state:
+      slip_gentry: 1
+  - actions:
+    - demand
+    set_state:
+      inquiry: 1
+  - actions:
+    - abridge
+    add:
+      credit: 1
+      doubt: 1
+      debt: -1
+  - actions:
+    - endorse
+    add:
+      charges: -2
+      order: -2
+      doubt: -1
+  - actions:
+    - advance_pay
+    add:
+      silver: -1
+      arrears: -1
+      defense: 1
+    set_state:
+      authorized: 0
+  - actions:
+    - vague
+    add:
+      doubt: 1
+    set_state:
+      urgent: 1
+  - actions:
+    - defend
+    add:
+      charges: -2
+      defense: -1
+  - actions:
+    - unsigned
+    add:
+      peace: 1
+      unrest: 1
+  - actions:
+    - voucher
+    add:
+      doubt: -1
+    set_state:
+      urgent: 1

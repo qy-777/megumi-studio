@@ -1,0 +1,19 @@
+rounds: 8
+actors:
+  A: {budget: 7, send: 0.94, distortion: 0.12}
+  M: {budget: 4, send: 0.19}
+  R: {budget: 6, send: 0.87, distortion: 0.21}
+  W: {budget: 4, send: 0.44}
+edges:
+  - {source: A, target: M, detection: 0.95}
+  - {source: A, target: W, detection: 0.96, disclosure: 0.15}
+  - {source: A, target: R, detection: 0.72, disclosure: 0.55}
+  - {source: M, target: A, detection: 0.62}
+  - {source: R, target: M, detection: 0.86}
+  - {source: W, target: R, detection: 0.78}
+focus: [A, M]
+noise: [0.94, 0.95, 0.96]
+controls: {visibility: 0.65, verification: 0.1, audit: 0.2, reach: 1}
+check_cost: 2
+send_cost: 1
+false_cost: 3

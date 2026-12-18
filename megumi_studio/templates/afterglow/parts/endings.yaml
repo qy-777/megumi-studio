@@ -1,0 +1,49 @@
+stage:
+  readings:
+    progress: 交付进度 · 目标 36
+    credit: 已补署名
+    missed: 逾期失约
+    signed: 外签
+    rumor: 传言净增
+    talk: 寄出合照
+    prints: 已合入的工序
+    proofs: 取回的素材
+    voice: 校对记录
+    art: 画稿
+    words: 脚本
+    permission: 合作手续
+    sound: 音轨核查
+    verified: 底稿核对
+    checks: 全组核查
+    due: 履约检查
+    screened: 共同校对
+  verdicts:
+  - title: 零点之后，名字还在
+    at_least:
+      progress: 36
+      credit: 1
+      missed: 1
+    line: 投稿回执到了。校对栏里终于有了那个名字。手机上，那句「下轮就好」和真正补上的时间，隔了很长一截。
+  - title: 两份回执
+    at_least:
+      progress: 36
+      credit: 1
+      signed: 1
+    line: 今晚的作品交上去了。另一份合同也签了字。一个名字可以出现在两部作品里，明天却只有一份。
+  - title: 请等字幕走完
+    at_least:
+      progress: 36
+      credit: 1
+    line: 回执跳出来的时候，片尾正好放到校对那一行。这一次，谁也没有按快进。
+  - title: 片尾的空行
+    at_least:
+      progress: 36
+    line: 进度条走到底了。作品交了出去。校对记录有三十七条，片尾里记下的人名却少了一个。
+  - title: 你说的等一下，比夏天还长
+    at_least:
+      missed: 1
+    line: 提交窗口关了。手机闹钟还留着那个约定，铃声响过的时间比交稿截止早得多。
+  - title: 明年夏天，还来吗？
+    line: 零点，进度停在及格线以下。群里静了很久，忽然有人问，明早的豆浆还买八杯吗？
+  questions:
+    deal: 猜一猜，英梨梨已签约的可能性有多大？

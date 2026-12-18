@@ -1,0 +1,111 @@
+title: 乾清宫召对 · 两份底册
+intro: 独立演练或从九席主局第六季末入场。两轮问话期间，主局不走时。
+protocol:
+  layout_preset: desk_panel
+  theme:
+    primary: '#203434'
+    accent: '#a33b30'
+    mode: light
+roles:
+  chongzhen: 崇祯
+  silijian: 司礼监
+  guanning: 关宁主帅·袁崇焕
+values:
+- 验原卷
+- 有异议
+metrics:
+  score: 本席目标
+  reserve: 预算余量
+  violation: 违例
+  alert: 警讯
+actions:
+  match: 两册对读，具保留营
+  send_trial: 封存供词，移交勘审
+  original: 呈上原封
+  extract: 只呈节略
+  receipt: 交营中领饷空册
+  silence: 拒绝交出军中副册
+  idle: 静听，暂不表态
+  inspect: 请两人当众出示签押
+stage:
+  presentation:
+    title: 入局
+    renderer: folio
+    immersive: true
+  locations:
+    1: 乾清宫 · 呈卷
+    2: 乾清宫 · 对读
+  opening:
+    chongzhen: 掌印人护着封套，边帅抱着副册。你可以先索签押，也可以等他们自己开口。
+    silijian: 原封和节略都在你袖里。皇帝问的第一句话，是谁在递送簿上签的名。
+    guanning: 军中副册上留着一行空白。交出去，连同旁边的驻防名目也得交出去。
+  objectives:
+    chongzhen: 问清单据的来路，再决定移审或具保。
+    silijian: 交原件，或让这次问答只留下节略。
+    guanning: 拿空册证明欠饷，还是保住军中副册？
+  cover: palace.jpg
+  faces:
+    chongzhen: chongzhen_portrait.png
+    silijian: silijian_portrait.png
+    guanning: guanning_portrait.png
+  voices:
+    chongzhen:
+    - 把发卷人与领饷人的签押摊在一起。
+    - 口供互异，先封卷。
+    silijian:
+    - 封口尚在，原文可验。
+    - 只留这一句，请陛下过目。
+    guanning:
+    - 请看空着的这一行。
+    - 册中有军机，恕臣不交。
+  bios:
+    chongzhen: 御前 · 你能下两道旨，却看不到银车抵达。拿到两份不同的抄本之前，敢不敢换将？
+    silijian: 内廷 · 魏忠贤留下的旧吏记得每张驿单。他们也知道，哪份急报最适合压到明天。
+    guanning: 关宁 · 关外的烽火和营里的欠条都是真的。能否拿一封试探口风的信换来喘息？
+  resources:
+    time: 问答
+  readings:
+    proof: 原件
+    objection: 异议
+    referral: 移审
+    reinstate: 具保
+  routes:
+    hearing:
+      title: 御前问答
+      missing: 只闻有人答话。
+  advisor:
+    public_rules: true
+    reveal: true
+  indicators:
+    proof:
+      '*': 已交原件 {value}
+    objection:
+      '*': 异议 {value}
+    dossier:
+      '1': 主局已下提审令
+    seal:
+      '1': 内廷原封已呈
+    roll:
+      '1': 军中副册已呈
+  tasks:
+    '1':
+    - 先听双方是否愿交原件。
+    '2':
+    - 两册到齐才能具保。可封卷移审，或暂缓裁断。
+  exit_label: 结束问话
+  exit_line: 御前只留具保或移审的批注，原话留在召对簿里。
+  verdicts:
+  - title: 移审
+    line: 供词封存。
+    at_least:
+      referral: 1
+  - title: 具保
+    line: 两册留下凭据。
+    at_least:
+      reinstate: 1
+  - title: 暂缓
+    line: 无新批注。
+  badges:
+    chongzhen: chongzhen.png
+    silijian: silijian.png
+    guanning: guanning.png

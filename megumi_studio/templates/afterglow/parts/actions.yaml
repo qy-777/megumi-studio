@@ -1,0 +1,354 @@
+actions:
+- id: build
+  cost:
+    slot: 1
+    time: 2
+    attention: 1
+  signal: 4
+- id: pledge
+  cost:
+    slot: 1
+    time: 1
+    attention: 2
+    promise: 1
+  signal: 5
+- id: credit
+  cost:
+    slot: 1
+    time: 2
+    attention: 1
+  signal: 0
+- id: explain
+  cost:
+    slot: 1
+    time: 1
+    attention: 2
+  signal: 2
+- id: mix
+  cost:
+    slot: 1
+    time: 2
+    attention: 1
+  signal: 4
+- id: ask
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 3
+- id: mute
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: draw
+  cost:
+    slot: 1
+    time: 2
+    attention: 1
+  signal: 4
+- id: sign
+  cost:
+    slot: 1
+    time: 1
+    attention: 2
+  signal: 5
+- id: wait
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 2
+- id: write
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 4
+- id: argue
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: listen
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 3
+- id: offer
+  cost:
+    slot: 1
+    time: 1
+    attention: 2
+  signal: 3
+- id: raisePay
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 4
+- id: close
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: extend
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 4
+- id: inspect
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 3
+- id: reject
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: clarify
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 0
+- id: relay
+  cost:
+    slot: 1
+    time: 1
+    attention: 2
+  signal: 3
+- id: deliver
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 5
+- id: post
+  cost:
+    slot: 1
+    time: 1
+    attention: 2
+  signal: 3
+- id: retract
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 0
+- id: withhold
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 1
+- id: screen
+  cost:
+    slot: 1
+    time: 1
+    attention: 1
+  signal: 3
+- id: idle
+  cost:
+    slot: 0
+  signal: null
+- id: out_zhou
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_zhou
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_zhou
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_zhou
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: out_ning
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_ning
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_ning
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_ning
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: out_tang
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_tang
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_tang
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_tang
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: out_yu
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_yu
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_yu
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_yu
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: out_yan
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_yan
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_yan
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_yan
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: out_chen
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_chen
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_chen
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_chen
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: out_qiao
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_qiao
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_qiao
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_qiao
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: out_bai
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: back_bai
+  cost:
+    time: 1
+    attention: 0
+    slot: 1
+  signal: 2
+- id: take_bai
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4
+- id: cut_bai
+  cost:
+    time: 1
+    attention: 1
+    slot: 1
+  signal: 4

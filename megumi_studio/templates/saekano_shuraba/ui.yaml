@@ -1,0 +1,58 @@
+title: 截稿前夜 · 社团碰头
+intro: 明天就要交企划书。安艺伦也找人赶稿，加藤惠依旧安安静静。选一个人，用有限的时间和精力把话说清楚。
+roles: {tomoya: 安艺伦也, megumi: 加藤惠, eriri: 英梨梨, utaha: 霞之丘诗羽, bystander: 吃瓜社员}
+actions: {send: 直接通知, check: 核实后通知, idle: 先等等}
+# 同一动作池在各自身上的名字：前端只按接口返回的 label 渲染，不写死角色与剧情。
+role_actions:
+  tomoya: {send: 直接推进, check: 核实, idle: 先咽回去}
+  megumi: {send: 简短回应, idle: 沉默}
+  eriri: {send: 交稿, idle: 先搁笔}
+  utaha: {send: 抢先交稿, idle: 收笔观望}
+  bystander: {send: 传谣, idle: 吃瓜}
+metrics: {score: 沟通净分, reserve: 剩余资源, violation: 失实率, alert: 预警率}
+sliders: {verification: 伦也的解释欲, friction: 表达偏差, visibility: 全员消息透明度, suspicion: 沉默引起的疑虑}
+values: [撤回提议, 一起赶稿]
+tune: {sliders: [verification, visibility, friction], presets: true, ai: true, note: 只开放作者认可的安全滑块，不暴露矩阵和 YAML。}
+onboarding:
+  headline: 今晚到底还赶不赶稿？
+  subtitle: 企划书明早要交，消息传到了谁手上？
+  cast_intro: {tomoya: 发起人 · 想把碰头说成命运, megumi: 女主 · 低存在感、弱反馈, eriri: 画师 · 在意自己的稿子, utaha: 脚本 · 想第一个交稿, bystander: 社员 · 耳听八方}
+  icons: [pen, cloud, brush, book, popcorn]
+  step1_title: 传话
+  step1_chain:
+    - {label: 联系, title: 碰头, text: 伦也找人赶稿，惠就在旁边。}
+    - {label: 误会, title: 转述, text: 吃瓜社员只看见背影，诗羽收到的是「一起赶稿」，英梨梨收到的却是「撤回提议」。}
+  step2_prompt: 该不该多核实一次？
+  slider: verification
+  metric: score
+  next: 继续
+theatre:
+  accent: '#9f3657'
+  headings: [实际发生, 私人记录]
+  highlight: score
+  tags: {flip: 听反了, contact: 仅见接触, miss: 未发现, spent: 资源不足, clear: 原意送达, zero: 明确取消}
+  lines:
+    send: 一起赶稿，别等我。
+    check: 我核对过了，今晚一起赶稿。
+    idle: 先等等再说。
+    flip: 我理解的和原话不一样。
+    contact: '我只看见 {who} 联系了人，没听见正文。'
+    miss: '我没注意到 {who} 的消息。'
+    spent: 手里已经没余量了。
+    clear: '收到 {who} 的通知。'
+    zero: '{who} 说撤回提议。'
+    rumor: 据绝对可靠的背影透露……
+  voices:
+    bystander: {contact: 据绝对可靠的背影透露……}
+    megumi: {clear: 嗯，好。}
+  endings:
+    - {metric: score, stat: mean, below: 0, title: 好心解释，越传越乱}
+    - {metric: score, stat: mean, below: 0.001, title: 一夜忙碌，月亮全听见了}
+    - {metric: score, stat: mean, below: 0.15, title: 表面大团圆，暗线直接 BE}
+  fallback: 天亮之前，消息送达
+  presets:
+    普通: {budget: 7, send: 0.7}
+    嘴硬: {budget: 7, send: 0.8, expression: 0.32}
+    迟钝: {budget: 7, send: 0.6, decoding: 0.55}
+    透明人: {budget: 6, send: 0.3, presence: 0.25}
+    八卦: {budget: 6, send: 0, contact_only: true, react_contact: 1, verify_scale: 0}

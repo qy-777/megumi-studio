@@ -1,0 +1,23 @@
+title: 同步广播演示 · 盲选齐出
+intro: 四个角色在同一期看不到彼此行动时各自提交动作组合；私信、广播、加密与转发会走出完全不同的传播链。
+roles:
+  a: 广播发起人
+  b: 近邻
+  c: 圈内人
+  d: 旁观者
+actions:
+  whisper: 私下递话
+  broadcast: 全场广播
+  encrypt: 信道加密
+  relay: 转发二传
+  idle: 按兵不动
+metrics:
+  score: 得分
+  reserve: 余量
+  violation: 违规
+  alert: 警觉
+sliders:
+  visibility: 信息披露
+  friction: 表达摩擦
+  verification: 核实强度
+values: [稳妥, 冒险]

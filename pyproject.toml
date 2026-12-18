@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "megumi-studio"
+version = "1.0.0"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["megumi-engine[llm]==1.0.0", "fastapi>=0.115,<1", "uvicorn>=0.30", "pywebview>=5,<7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pydantic==2.14.4"]
+package = ["pyinstaller>=6.12,<7"]
+
+[project.gui-scripts]
+megumi-studio = "megumi_studio.desktop.app:main"
+
+[tool.setuptools.packages.find]
+include = ["megumi_studio*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+megumi_studio = ["templates/**/*", "web/dist/*", "web/dist/assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

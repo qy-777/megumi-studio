@@ -1,0 +1,41 @@
+title: 挖角前夜
+intro: '20:00，试映停在了最后一张合照。画里七个人挤在一把伞下，第八个人的位置，只有两笔铅笔线。
+
+
+  刚才，原画师抱着画册去楼梯口见另一位制作人。听说对方想谈一部新作品。与此同时，放映室里有人把片尾倒回去三遍。负责校对的人从头忙到尾，名单里却没有她。
+
+
+  午夜，系统会把完成的版本送去参赛。剪辑台在放映室，签名页和旧稿在楼梯口。每半小时，你只能做一件事。现在，选一个人的位置，替这个人过完今晚。'
+metrics:
+  score: 目标
+  reserve: 余量
+  violation: 偏离
+  alert: 预警
+values:
+- 澄清
+- 拒绝
+- 暂缓
+- 试探
+- 合作
+- 承诺
+stage:
+  advisor:
+    public_rules: true
+    reveal: true
+  cover: screening.jpg
+  feature: true
+tuning:
+  controls:
+    vision:
+      label: 消息透明度
+      path: controls.visibility
+      default: 1
+    reach:
+      label: 碰面被发现的概率倍率
+      path: controls.reach
+      default: 1
+modules:
+- parts/cast.yaml
+- parts/choices.yaml
+- parts/scenes.yaml
+- parts/endings.yaml

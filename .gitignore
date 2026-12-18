@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.megumi_runs/
+*.pyc
+*.log
+node_modules/
+.env*
