@@ -19,6 +19,15 @@ def test_mod_reload(tmp_path, monkeypatch):
     assert 'ui.yaml' in result['errors'][0]['error']
     assert all(t['name'] != 'copy_test' for t in result['worlds'])
     ui.write_text(original.replace('First', 'Second'), 'utf8')
+    read_folder = worlds.read_folder
+    reads = []
+    def track(folder, *args, **kwargs):
+        reads.append(folder)
+        return read_folder(folder, *args, **kwargs)
+    monkeypatch.setattr(worlds, 'read_folder', track)
     result = client.post('/api/worlds/reload').json()
     assert not result['errors']
+    assert reads.count(ui.parent) == 1
+    assert all('path' not in item for item in result['worlds'])
+    assert {w['name'] for w in result['engine']['worlds']} == {w['name'] for w in result['worlds']}
     assert any(t['title'] == 'Second' for t in result['worlds'])

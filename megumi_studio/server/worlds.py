@@ -157,7 +157,7 @@ def ui_config(name):
     return result
 
 
-def scan():
+def scan(*, audit_entries=None):
     items, errors, names = [], [], set()
     for origin, root in (('template', TEMPLATES), ('mod', WORLDS)):
         if not root.is_dir():
@@ -179,12 +179,16 @@ def scan():
                     except yaml.YAMLError as e:
                         raise ValueError(f'{key}.yaml: {e}') from e
                 _, ui = check_docs(entry['scenario'], entry['ui'])
+                if audit_entries is not None:
+                    audit_entries.append(entry.copy())
                 entry.pop('path')
                 items.append(dict(**entry, title=ui.title, summary=ui.intro[:200]))
                 names.add(name.casefold())
             except (OSError, ValueError, TypeError, RecursionError, OverflowError, yaml.YAMLError, SandboxLimitError) as e:
                 errors.append(dict(name=name, error=str(e)))
     for entry in (temporary_library.get() or {}).values():
+        if audit_entries is not None:
+            audit_entries.append(entry.copy())
         items.append({k:v for k,v in entry.items() if k!='path'})
     items.sort(key=lambda x: (x['origin'] != 'template', x['name'] != 'saekano_shuraba', x['name']))
     return dict(worlds=items, errors=errors)
@@ -448,14 +452,11 @@ def _archive(z,filename):
     if set(names) in ({'world.yaml','ui.yaml'},{'scenario.yaml','ui.yaml'}):
         src=next(n for n in names if n!='ui.yaml')
         raw,ui=(z.read(n).decode('utf-8-sig') for n in (src,'ui.yaml'))
-        for text in (raw,ui):
-            if len(text)>DOCUMENT_LIMIT or any(isinstance(e,yaml.AliasEvent) for e in yaml.parse(text)):
-                raise ValueError('invalid YAML or aliases')
-        from megumi.runtime.files import _SingleLoader
-        doc=yaml.load(raw,Loader=_SingleLoader)
-        if not isinstance(doc,dict) or 'ui' in doc:
+        from megumi.runtime.files import decode
+        doc=decode(raw, src)
+        if 'ui' in doc:
             raise ValueError('expected a world and one UI')
-        doc['ui']=yaml.load(ui,Loader=_SingleLoader)
+        doc['ui']=decode(ui, 'ui.yaml')
         return install_single(Path(filename).stem,yaml.safe_dump(doc,allow_unicode=True,sort_keys=False))
     scenario_file='scenario.yaml' if 'scenario.yaml' in names else 'world.yaml'
     if not {'manifest.json',scenario_file,'ui.yaml'}.issubset(names):
@@ -530,7 +531,7 @@ def import_package(filename,data):
 init()
 
 
-def scan_contracts(worlds_module, *, sandbox: bool | None = None) -> dict:
+def scan_contracts(entries, *, sandbox: bool | None = None) -> dict:
     """Re-resolve and audit every installed Mod's engine declaration.
 
     Used by /api/worlds/reload: returns per-world contract status so a bad
@@ -539,11 +540,8 @@ def scan_contracts(worlds_module, *, sandbox: bool | None = None) -> dict:
     """
     from megumi.runtime.adapter import has_custom_engine, build_runtime
     results = []
-    for item in worlds_module.listing():
-        name = item["name"]
-        entry = worlds_module.read(name)
-        if entry is None:
-            continue
+    for entry in entries:
+        name = entry["name"]
         manifest = entry.get("manifest", {})
         has_custom = has_custom_engine(manifest)
         if not has_custom:

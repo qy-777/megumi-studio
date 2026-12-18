@@ -34,10 +34,16 @@ window.scrollTo=()=>{}
 window.alert=()=>{}
 window.confirm=()=>true
 const request=globalThis.fetch
+let reloadResponse
 let advances=0
 globalThis.fetch=(path,opt)=>{
   const url=new URL(path,base)
   if(url.pathname==='/api/seats/advance')advances++
+  if(url.pathname==='/api/worlds/reload'){
+    const response=request(url,{...opt,signal:AbortSignal.timeout(60000)})
+    reloadResponse=response.then(r=>r.clone())
+    return response
+  }
   return request(url,opt)
 }
 const templates=await (await fetch('/api/templates')).json()
@@ -276,7 +282,14 @@ edit('新 ID',key);edit('新标题','Local draft')
 await until(()=>!$$('.mods details button')[0].disabled)
 click('确认克隆')
 await until(()=>$('.mods select').value===key)
+await until(()=>$$('.mods button').some(b=>b.textContent.includes('热重载 Mod 列表')&&!b.disabled))
 click('热重载 Mod 列表')
+assert.ok(reloadResponse,'reload did not submit a request')
+const refreshed=await reloadResponse
+assert.ok(refreshed.ok,'reload HTTP '+refreshed.status)
+const snapshot=await refreshed.json()
+assert.ok(snapshot.worlds.some(w=>w.name===key))
+assert.ok(snapshot.engine.worlds.some(w=>w.name===key))
 await until(()=>$('.mods [role=status]')?.textContent.includes('已刷新'))
 assert.equal($('.mods select').value,key)
 console.log('Mod clone and reload PASS')

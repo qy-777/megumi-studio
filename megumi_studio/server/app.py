@@ -467,11 +467,13 @@ def worlds_ui(template: Key = 'saekano_shuraba'):
 
 @app.post('/api/worlds/reload')
 def worlds_reload():
-    result = worlds.scan()
+    # Audit exactly the snapshot used to render the list. Paths stay server-side.
+    entries = []
+    result = worlds.scan(audit_entries=entries)
     # Re-resolve and re-audit any custom engine declarations after a hot reload.
     try:
         from .worlds import scan_contracts
-        result['engine'] = scan_contracts(worlds, sandbox=sandbox_mode)
+        result['engine'] = scan_contracts(entries, sandbox=sandbox_mode)
     except (ValueError, ImportError, TypeError, AttributeError) as exc:
         result['engine'] = dict(worlds=[], errors=[dict(error=str(exc))])
     return result
@@ -755,13 +757,12 @@ def replay_counterfactual(req: ReplayCounterfactualRequest):
                               sandbox_mode=sandbox_mode)
     else:
         from megumi.replay.bundle import import_bundle, replay_bundle, scripted_bindings
-        from megumi.runtime.adapter import _parse_interventions
         bundle = import_bundle(req.bundle)
         sandbox_limits(episodes=req.paths if 'paths' in req.model_fields_set else 1)
         ctx = _replay_context(world_id=bundle.world_id, data_only=True, extension=bundle.extension)
         H = replay_bundle(bundle, ctx['bindings'], config_hash=ctx['config_hash'],
                           interventions=ctx['ops'], sandbox=True)
-        ctx['ops'].extend(_parse_interventions(bundle.interventions, None, sandbox=True).ops)
+        ctx['ops'].extend(engine_adapter._parse_interventions(bundle.interventions, None, sandbox=True).ops)
         ctx['bindings'] = scripted_bindings(ctx['bindings'], bundle.action_map())
         if (bundle.extension or {}).get('version')==3:
             from megumi.schemas.continuation import Transfer

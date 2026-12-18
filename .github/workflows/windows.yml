@@ -7,6 +7,10 @@ env:
   PYTHONNOUSERSITE: '1'
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [python, desktop]
     runs-on: windows-latest
     timeout-minutes: 35
     steps:
@@ -23,12 +27,16 @@ jobs:
       - run: npm --prefix megumi_studio/web run build
       - run: python -m pip install ".[test,package]"
       - run: python -m pip check
-      - run: python -I -m pytest -q
-      - run: python -I smoke.py
+      - if: matrix.check == 'python'
+        run: python -I -m pytest -q
+      - if: matrix.check == 'desktop'
+        run: python -I smoke.py
       - id: bundle
+        if: matrix.check == 'desktop'
         run: python -I megumi_studio/bundling/build.py
       - run: if (git status --porcelain) { throw "Build changed checkout" }
       - uses: actions/upload-artifact@v6
+        if: matrix.check == 'desktop'
         with:
           name: MEGUMI-Studio-Windows
           if-no-files-found: error
