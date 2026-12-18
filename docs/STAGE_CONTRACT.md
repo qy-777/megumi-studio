@@ -43,7 +43,7 @@ actions:
 
 ## Ink 离线工作流
 
-在 studio/web 下执行 `npm ci`。可信作者在 megumi_studio/authoring/council.ink 编排开场和回合文字。用命名段 opening_席位ID、round_数字，段尾使用 Ink 的 END 跳转。输出不允许悬而未决的选项，玩家选择完全由 MEGUMI 合法菜单提供。
+在 megumi_studio/web 下执行 `npm ci`。可信作者在 megumi_studio/authoring/council.ink 编排开场和回合文字。用命名段 opening_席位ID、round_数字，段尾使用 Ink 的 END 跳转。输出不允许悬而未决的选项，玩家选择完全由 MEGUMI 合法菜单提供。
 
 ```shell
 node ink-scenes.mjs ../authoring/council.ink ../templates/council_1627/parts/prose.yaml

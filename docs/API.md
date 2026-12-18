@@ -1,17 +1,17 @@
 # Studio HTTP 接口
 
-在仓库根目录运行 `python -m uvicorn server.app:app --app-dir studio --host 127.0.0.1`。
-浏览器访问 `http://127.0.0.1:8000/docs` 可查请求格式。原科研演示 WSGI 端点仅保留在测试夹具中。
+在仓库根目录运行 `python -I -m uvicorn megumi_studio.server.app:app --host 127.0.0.1`。
+浏览器访问 `http://127.0.0.1:8000/docs` 可查请求格式。
 
 ## 执行契约
 
 - 以 `GET /api/templates` 枚举世界，`POST /api/validate` 检查声明，`POST /api/lint` 返回 `wiring` 与实测诊断。
 - `/api/seats/start` 和 `/api/seats/advance` 支持完整世界。简明的 `/api/play/*` 是静态世界的单人视图。两者由同一个 Session 结算。
-- 批量预览只对二元、静态、无扩展的世界使用向量化。该路径按发送者、接收者、层、轮和轨迹取样。扩展世界用逐局会话，客户端读取 `engine`。坐标和指纹迁移前的精确数值可用 `studio-pre-m3` 标签复核。
+- 批量预览只对二元、静态、无扩展的世界使用向量化。该路径按发送者、接收者、层、轮和轨迹取样。扩展世界用逐局会话，客户端读取 `engine`。
 - 身份标识包括规则、有效参数、座位顺序与声明式扩展。战报检查配置哈希，物理指纹还覆盖事件、信道轨迹与结算状态。战报和存档应配套使用相同语义版本。
 - `local_best_response` 与 `local_cfr_plus` 座位基于公开信道规则下的单步收益，不读取对手隐藏历史。产品教学参考的确定策略搜索另用训练流选解和配对评估，结果不构成全局均衡证书。
 
-## Studio 引擎扩展端点（`studio/server`）
+## Studio 引擎扩展端点（`megumi_studio/server`）
 
 桌面端 FastAPI 另提供引擎语义端点，供自定义 Mod 的钩子与反事实使用（详见 [`MOD_TEMPLATE_GUIDE.md`](MOD_TEMPLATE_GUIDE.md)）：
 

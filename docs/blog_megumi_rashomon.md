@@ -83,7 +83,7 @@
 
 在 [MEGUMI Studio](../megumi_studio/web/README.md) 里花三分钟捏个世界就行。给组长挑个“透明人”的性格，让最爱传话的同学只能看见接触痕迹，再替他写一句“我亲眼看见他打开文档了，至于写没写字……”。试玩一轮，把结局卡发回群里。我猜第一个出来认领角色的人，会让你有点意外。
 
-也欢迎你把喜欢的番剧、宿舍传说和奇怪的组会改成原创小剧本。换掉真人姓名，把工坊导出的两个文件带到 [GitHub](https://github.com/qy-777/megumi)，照着[三步投稿指南](CONTRIBUTING_TEMPLATES.md) 发个 PR。
+也欢迎你把喜欢的番剧、宿舍传说和奇怪的组会改成原创小剧本。换掉真人姓名，把工坊导出的两个文件带到 [GitHub](https://github.com/qy-777/megumi-studio)，照着[三步投稿指南](CONTRIBUTING_TEMPLATES.md) 发个 PR。
 
 现在我得先下楼了。奶茶里的冰都快化完了。
 

@@ -119,9 +119,8 @@ window.MegumiUI = { mount(ctx){ /* 用 DOM API 渲染到 ctx.root */ }, unmount(
 ## 7. 自检
 
 ```sh
-.venv/bin/python -m pytest -q
-cd studio/web && npm run build
-node check.mjs http://127.0.0.1:8000
+python -I -m pytest -q
+python -I smoke.py
 ```
 
 `check.mjs` 覆盖：Mod 克隆与热重载、自定义 UI 配置/主题/脚本挂载、经标准上下文提交动作、一键回退，以及坏脚本被隔离后默认对局仍可完成。
